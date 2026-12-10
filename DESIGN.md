@@ -1,5 +1,5 @@
 # KONIC Salon System — design for approval
-**10 Dec 2026 · v0.1 · Planning only · Single outlet in Tanuku**
+**10 Dec 2026 · v0.1 · Planning only · Single outlet in Bhimavaram**
 
 ## 1. Outcome and scope
 Make the front desk faster without losing the paper trail: an approved staff device records the actual service, tender and stylist attribution once, then the cashier can print or send the same invoice on WhatsApp. A manager can drill through every daily total. First release is one salon, one checkout counter, staff-only LAN, INR and Asia/Kolkata business days. Allow multiple approved staff devices with server-side concurrency controls. No restaurant, remote admin, native app, payroll payouts, public booking, automated marketing, facial/biometric attendance, or cloud POS in v1. Later: stock movement and reorder detail, multiple locations, customer web booking; do not design those as current capabilities.

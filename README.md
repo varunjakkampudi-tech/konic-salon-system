@@ -2,7 +2,7 @@
 
 **10 December 2026 · Architecture approved; implementation underway**
 
-A local, browser-based operations system proposed for [KONIC UNISEX SALOON](https://maps.app.goo.gl/j4FaKBgGVmd81Msx7) in Tanuku. The Maps listing is a business reference, not proof of ownership or an interior survey.
+A local, browser-based operations system proposed for [KONIC UNISEX SALOON](https://maps.app.goo.gl/j4FaKBgGVmd81Msx7) in Bhimavaram. The Maps listing is a business reference, not proof of ownership or an interior survey.
 
 - Open **Architecture Review.html** in any browser for the printable visual review.
 - Read **DESIGN.md** for scope, flows, security, reporting and release gates.
