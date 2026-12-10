@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const {
   settings,
-  todayInTanuku,
+  todayInIndia,
   displayDate,
   displayTime,
   messageFor,
@@ -23,7 +23,7 @@ test('unreviewed configuration cannot produce a phone link or publish its detail
   assert.equal(launchBlockers({}).length, 4);
 });
 
-test('approved settings allow known services and an INR price without accepting duplicates', () => {
+test('approved rates preserve all unique renderable rows in order', () => {
   const config = {
     ownerApproved: true,
     whatsappNumber: '12025550142',
@@ -37,12 +37,14 @@ test('approved settings allow known services and an INR price without accepting 
         durationMinutes: 40,
       },
       { id: 'care', name: 'Hair care', pricePaise: 30000 },
-      { id: 'cut', name: 'duplicate' },
     ],
     hours: [{ days: 'Monday–Saturday', window: '10:00 AM–7:00 PM IST' }],
   };
   const tested = settings(config);
-  assert.equal(tested.menu.length, 2);
+  assert.deepEqual(
+    tested.menu.map((item) => item.id),
+    config.menu.map((item) => item.id),
+  );
   assert.deepEqual(
     [tested.menu[0].pricePaise, tested.menu[0].priceKind, tested.menu[0].durationMinutes],
     [50000, 'from', 40],
@@ -52,9 +54,53 @@ test('approved settings allow known services and an INR price without accepting 
   assert.deepEqual(launchBlockers(config), []);
 });
 
-test('date respects the Tanuku business day and refuses invalid calendar dates', () => {
-  assert.equal(todayInTanuku(new Date('2026-12-10T18:29:59Z')), '2026-12-10');
-  assert.equal(todayInTanuku(new Date('2026-12-10T18:30:00Z')), '2026-12-11');
+test('an explicit unknown price kind, even on a valid row, blocks the complete rate card', () => {
+  const valid = {
+    id: 'cut',
+    name: 'Cut with verified rate',
+    pricePaise: 50000,
+    priceKind: 'exact',
+  };
+  for (const priceKind of ['estimated', '', ' From ', null, undefined]) {
+    const config = {
+      ownerApproved: true,
+      menuUpdatedOn: '2026-12-10',
+      menu: [valid, { id: 'spa', name: 'Unverified pricing', pricePaise: 60000, priceKind }],
+    };
+    const checked = settings(config);
+    assert.equal(checked.hasConfirmedMenu, false);
+    assert.ok(!checked.menu.some((item) => item.name === valid.name || item.id === 'spa'));
+    assert.ok(launchBlockers(config).includes('Approved service menu, prices and rate-card date'));
+  }
+});
+
+test('duplicate raw IDs, padded IDs, sparse input and malformed data invalidate the entire menu', () => {
+  const valid = {
+    id: 'cut',
+    name: 'Cut with verified rate',
+    pricePaise: 50000,
+    priceKind: 'exact',
+  };
+  const cases = [
+    [valid, { id: 'cut' }],
+    [{ id: 'cut' }, valid],
+    [valid, { ...valid, id: ' cut ' }],
+    [valid, { ...valid, id: 'b', name: ' ' }],
+    [valid, { ...valid, id: 'b', pricePaise: -1 }],
+    [valid, { ...valid, id: 'b', description: [] }],
+    [valid, { ...valid, id: 'b', durationMinutes: 721 }],
+    [valid, ...new Array(1)],
+  ];
+  for (const menu of cases) {
+    const config = { ownerApproved: true, menuUpdatedOn: '2026-12-10', menu };
+    assert.equal(settings(config).hasConfirmedMenu, false);
+    assert.ok(launchBlockers(config).includes('Approved service menu, prices and rate-card date'));
+  }
+});
+
+test('date respects the Indian business day and refuses invalid calendar dates', () => {
+  assert.equal(todayInIndia(new Date('2026-12-10T18:29:59Z')), '2026-12-10');
+  assert.equal(todayInIndia(new Date('2026-12-10T18:30:00Z')), '2026-12-11');
   assert.equal(displayDate('2026-02-31'), '');
   assert.match(displayDate('2028-02-29'), /29 February 2028/);
 });

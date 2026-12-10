@@ -20,33 +20,45 @@
   const phonePattern = /^[1-9][0-9]{7,14}$/;
   const descriptor = (value) => Object.getOwnPropertyDescriptor(value ?? {}, 'ownerApproved');
 
+  function bookingMenu(items) {
+    if (!Array.isArray(items) || items.length === 0) return [];
+    // Validate all raw IDs before mapping; an ambiguous or malformed catalogue is never partially displayed.
+    const ids = Array.from(items, (item) => item?.id);
+    if (
+      ids.some((id) => typeof id !== 'string' || !/^[a-z][a-z0-9-]{0,29}$/.test(id)) ||
+      new Set(ids).size !== ids.length
+    )
+      return [];
+    const menu = [];
+    for (const item of items) {
+      const name = safeText(item.name);
+      const priceKind = Object.hasOwn(item, 'priceKind') ? item.priceKind : 'exact';
+      if (
+        !name ||
+        name.length > 90 ||
+        (item.description != null && typeof item.description !== 'string') ||
+        (priceKind !== 'from' && priceKind !== 'exact') ||
+        (item.pricePaise != null && !positiveTotal(item.pricePaise)) ||
+        (item.durationMinutes != null &&
+          (!positiveTotal(item.durationMinutes) || item.durationMinutes > 720))
+      )
+        return [];
+      menu.push({
+        id: item.id,
+        name,
+        description: safeText(item.description),
+        priceKind,
+        pricePaise: item.pricePaise ?? null,
+        durationMinutes: item.durationMinutes ?? null,
+      });
+    }
+    return menu;
+  }
+
   function settings(config) {
     const approved = descriptor(config)?.value === true;
     const phone = safeText(config?.whatsappNumber);
-    const items = Array.isArray(config?.menu) ? config.menu : [];
-    const seen = new Set();
-    const menu = approved
-      ? items.flatMap((item) => {
-          const id = safeText(item?.id);
-          const name = safeText(item?.name);
-          if (!/^[a-z][a-z0-9-]{0,29}$/.test(id) || seen.has(id) || !name || name.length > 90)
-            return [];
-          seen.add(id);
-          return [
-            {
-              id,
-              name,
-              description: safeText(item.description),
-              pricePaise: positiveTotal(item.pricePaise) ? item.pricePaise : null,
-              priceKind: item.priceKind === 'from' ? 'from' : 'exact',
-              durationMinutes:
-                positiveTotal(item.durationMinutes) && item.durationMinutes <= 720
-                  ? item.durationMinutes
-                  : null,
-            },
-          ];
-        })
-      : [];
+    const menu = approved ? bookingMenu(config?.menu) : [];
     const hours =
       approved && Array.isArray(config?.hours)
         ? config.hours.filter((item) => safeText(item?.days) && safeText(item?.window))
@@ -61,7 +73,7 @@
     };
   }
 
-  function todayInTanuku(now = new Date()) {
+  function todayInIndia(now = new Date()) {
     const parts = Object.fromEntries(
       new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Kolkata',
@@ -139,7 +151,7 @@
   if (typeof module === 'object') {
     module.exports = {
       settings,
-      todayInTanuku,
+      todayInIndia,
       displayDate,
       displayTime,
       messageFor,
@@ -215,9 +227,9 @@
     get('hours').textContent = config.hours
       .map((item) => item.days + ': ' + item.window)
       .join(' · ');
-  date.min = todayInTanuku();
+  date.min = todayInIndia();
   date.addEventListener('focus', () => {
-    date.min = todayInTanuku();
+    date.min = todayInIndia();
   });
 
   function resetPreview() {
@@ -241,7 +253,7 @@
   }
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    date.min = todayInTanuku();
+    date.min = todayInIndia();
     date.setCustomValidity(
       time.value && !date.value ? 'Choose a preferred date for this time.' : '',
     );
