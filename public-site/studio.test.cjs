@@ -78,3 +78,13 @@ test('messages include only selected details and a correct, encoded WhatsApp des
   assert.equal(whatsappUrl('12025550142', '   '), '');
   assert.doesNotMatch(messageFor({ intent: 'enquiry' }), /Preferred date|Service:/);
 });
+
+test('the static composer has no HTTP submission path before app startup', () => {
+  const { readFileSync } = require('node:fs');
+  const html = readFileSync(require('node:path').join(__dirname, 'index.html'), 'utf8');
+  const form = html.match(/<form\b[\s\S]*?<\/form>/)?.[0];
+  assert.ok(form);
+  assert.match(form, /<form\b[^>]*\bmethod="dialog"/);
+  assert.match(form, /<fieldset\b[^>]*\bid="request-fields"[^>]*\bdisabled[\s>]/);
+  assert.doesNotMatch(form, /\b(?:name|action|formaction|formmethod)\s*=/i);
+});

@@ -133,40 +133,45 @@
             Choose a service and a preferred date or time if you have one. Times are Indian Standard
             Time (IST). A request is not a booking.
           </p>
-          <form id="request-form" aria-describedby="form-help">
-            <div class="field">
-              <label for="intent">What would you like to do?</label
-              ><select id="intent" name="intent">
-                <option value="visit">Request a visit</option>
-                <option value="enquiry">Ask about services or prices</option>
-              </select>
-            </div>
-            <div class="field-pair">
+          <p id="composer-unavailable">
+            Message preview is unavailable. You can still use the studio’s Maps listing.
+          </p>
+          <form id="request-form" method="dialog" autocomplete="off" aria-describedby="form-help">
+            <fieldset id="request-fields" disabled>
+              <legend class="sr-only">Visit enquiry controls</legend>
               <div class="field">
-                <label for="service">Service</label
-                ><select id="service" name="service">
-                  <option value="">Not sure yet</option>
-                  <option value="cut">Haircut &amp; styling</option>
-                  <option value="colour">Hair colour</option>
-                  <option value="care">Hair care</option>
+                <label for="intent">What would you like to do?</label
+                ><select id="intent">
+                  <option value="visit">Request a visit</option>
+                  <option value="enquiry">Ask about services or prices</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="preferred">Preferred date <span>(optional)</span></label
-                ><input id="preferred" name="preferred" type="date" />
+              <div class="field-pair">
+                <div class="field">
+                  <label for="service">Service</label
+                  ><select id="service">
+                    <option value="">Not sure yet</option>
+                    <option value="cut">Haircut &amp; styling</option>
+                    <option value="colour">Hair colour</option>
+                    <option value="care">Hair care</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="preferred">Preferred date <span>(optional)</span></label
+                  ><input id="preferred" type="date" />
+                </div>
               </div>
-            </div>
-            <div class="field">
-              <label for="preferred-time">Preferred time, IST <span>(optional)</span></label
-              ><input
-                id="preferred-time"
-                name="preferred-time"
-                type="time"
-                step="60"
-                aria-describedby="time-help"
-              /><small id="time-help">Choose a date if you enter a time.</small>
-            </div>
-            <button type="submit" class="button primary" id="preview">Preview message</button>
+              <div class="field">
+                <label for="preferred-time">Preferred time, IST <span>(optional)</span></label
+                ><input
+                  id="preferred-time"
+                  type="time"
+                  step="60"
+                  aria-describedby="time-help"
+                /><small id="time-help">Choose a date if you enter a time.</small>
+              </div>
+              <button type="submit" class="button primary" id="preview">Preview message</button>
+            </fieldset>
           </form>
           <div id="message-box" class="message-box" hidden>
             <label for="message">Your message</label
@@ -187,11 +192,6 @@
             </p>
           </div>
           <p class="feedback" id="feedback" role="status"></p>
-          <noscript
-            ><p>
-              Message preview needs JavaScript. You can still view the salon’s Maps listing.
-            </p></noscript
-          >
         </div>
       </section>
     </main>

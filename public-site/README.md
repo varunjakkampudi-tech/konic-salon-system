@@ -13,4 +13,5 @@ Open `index.html` directly or use a local static server on loopback. No packages
 3. Approve the assets. The portrait is original vector artwork and the motion piece is original silent studio identity art. Neither is staff/customer photography, footage of the salon, or a depiction of the location. Motion never plays automatically; the native player is keyboard-accessible and has no dialogue to caption.
 4. Run public-host header validation before go-live: a self-only content policy (allow the local SVG/CSS/JS/media; no public backend connection), deny framing, no-referrer, MIME controls, and HTTPS. No public route should reach the staff LAN or database. Keep release traceable and retain the last verified static bundle for rollback.
 
-Until launch, example service categories are explicitly unconfirmed, pricing and hours are not invented, and the bottom WhatsApp control links to the local preview composer rather than an unrelated number. Clipboard failure falls back to text selection.
+Until launch, example service categories are explicitly unconfirmed, pricing and hours are not invented, and the bottom WhatsApp control links to the local preview composer rather than an unrelated number. Clipboard failure falls back to text selection. The form has no named form controls or HTTP
+submission mode, and starts disabled until client initialization succeeds.

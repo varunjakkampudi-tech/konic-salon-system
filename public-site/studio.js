@@ -215,14 +215,6 @@
     get('hours').textContent = config.hours
       .map((item) => item.days + ': ' + item.window)
       .join(' · ');
-  if (config.phone) {
-    bottom.href = whatsappUrl(config.phone, messageFor({ intent: 'enquiry' }));
-    bottom.target = '_blank';
-    bottom.rel = 'noopener noreferrer';
-    bottom.removeAttribute('data-intent');
-    get('bottom-label').textContent = 'Open WhatsApp';
-    bottom.setAttribute('aria-label', 'Open WhatsApp (opens a new tab)');
-  }
   date.min = todayInTanuku();
   date.addEventListener('focus', () => {
     date.min = todayInTanuku();
@@ -284,4 +276,15 @@
       status.textContent = 'Message selected. Use your device’s copy command.';
     }
   });
+
+  if (config.phone) {
+    bottom.href = whatsappUrl(config.phone, messageFor({ intent: 'enquiry' }));
+    bottom.target = '_blank';
+    bottom.rel = 'noopener noreferrer';
+    bottom.removeAttribute('data-intent');
+    get('bottom-label').textContent = 'Open WhatsApp';
+    bottom.setAttribute('aria-label', 'Open WhatsApp (opens a new tab)');
+  }
+  get('composer-unavailable').hidden = true;
+  get('request-fields').disabled = false;
 })();
