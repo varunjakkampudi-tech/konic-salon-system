@@ -80,3 +80,8 @@ header nav{align-items:center!important;flex-wrap:nowrap!important}header nav a{
 .sticky-actions a,#mobileNav a{min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important}
 
 a,button,summary{min-height:44px}a{display:inline-flex;align-items:center}
+
+#mobileNav.open{display:flex!important;flex-direction:column!important}
+#mobileNav.open a{min-height:44px!important}
+
+
