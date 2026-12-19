@@ -53,11 +53,11 @@ export function validateBooking({ name, service, date, time }, now = new Date())
 }
 
 export function bookingMessage({ name, service, date, time, message }) {
-  const lines = [`Hello KONIC, I am ${name.trim()}.`, `I would like to book: ${service}.`];
+  const lines = [`Hello KONIC, I am ${name.trim()}.`, `I would like to request an appointment enquiry for: ${service}.`];
   if (date) lines.push(`Preferred date: ${date}`);
   if (time) lines.push(`Preferred time: ${time}`);
   if ((message || '').trim()) lines.push(message.trim());
-  lines.push('Please confirm my appointment.');
+  lines.push('Please let me know if this time is available.');
   return lines.join('\n');
 }
 

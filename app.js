@@ -12,6 +12,7 @@ $('#year').textContent = new Date().getFullYear();
 const menu = $('#menuBtn'), mnav = $('#mobileNav');
 function setMenu(open, focusBack = false) {
   mnav.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   if (focusBack) menu.focus();

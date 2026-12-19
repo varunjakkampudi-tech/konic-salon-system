@@ -1,7 +1,7 @@
 # KONIC Unisex Saloon — Bhimavaram
 
 Premium static website for **KONIC UNISEX SALOON**, Adarsh Nagar, Bhimavaram.
-Ivory / espresso / gold design with call, WhatsApp booking enquiry, directions,
+Ivory / espresso / gold design with call, WhatsApp appointment enquiry, directions,
 gallery, reviews summary, opening-hours status and sticky mobile actions.
 
 ![KONIC salon](images/salon.webp)
@@ -43,3 +43,8 @@ Work happens on `develop`; sync to `main` only when checks pass.
 - [Local test pack](docs/LOCAL-TEST.md)
 - [Content sources and approval status](docs/CONTENT.md)
 - [Search Console and custom-domain crawl plan](docs/SEO.md)
+- [Lighthouse QA](docs/LIGHTHOUSE.md)
+
+## Repository description
+GitHub repository description (set in repo settings):
+"KONIC Unisex Saloon, Adarsh Nagar, Bhimavaram — premium salon website with WhatsApp appointment enquiries, call and directions."

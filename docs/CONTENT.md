@@ -35,3 +35,15 @@ reviews; the dated, linked rating note is the truthful presentation.
 Use **Adarsh Nagar, Bhimavaram** consistently (title, meta, hero, strip,
 location, footer). "Near Vamsi Krishna Nagar" is only the landmark line
 in the full postal address, not a second locality.
+
+## Service imagery honesty
+
+Gallery/about photos are cleaned versions of the salon's Google Maps
+photos. The three service-card images (haircut, beard, facial) are
+representative premium salon imagery created for this site; they are
+not confirmed photographs of KONIC clients, staff or results, and
+their alt text says only "in a premium salon" for that reason.
+Owner approval of all imagery is pending (see approval status
+above); replace service-card images with owner-approved salon photos
+when the client supplies them, and never caption representative
+imagery as KONIC's own work.
