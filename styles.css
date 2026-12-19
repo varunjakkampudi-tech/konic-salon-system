@@ -49,3 +49,26 @@ dialog{border:0;padding:0;max-width:92vw}dialog img{max-height:85vh}#closeBox{po
 .sticky-actions{display:grid;grid-template-columns:1fr 1.2fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--espresso)}
 .sticky-actions a{color:#fff;text-align:center;padding:1rem .4rem;text-decoration:none;font-family:Arial,sans-serif;font-weight:700}
 .sticky-actions .wa-bg{background:var(--wa)}body{padding-bottom:3.4rem}}
+
+/* AA contrast: darkened gold/green (gold #7a5a28 = 5.9:1 on ivory, green #0f6b34 = 6.6:1 with white) */
+:root{--gold:#7a5a28;--wa:#0f6b34}
+.btn.wa:hover,.sticky-actions .wa-bg:hover{background:#0a5427;opacity:1}
+.card a{text-decoration:underline}
+/* No-JS / bounded loader + reveal: visible by default, hidden only when JS runs */
+.reveal{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(18px)}
+html.js .reveal.in{opacity:1;transform:none}
+#loader{animation:loaderHide .4s ease 2.2s forwards}
+@keyframes loaderHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+/* Lightbox */
+dialog figure{margin:0}dialog figcaption{padding:.8rem 1rem;font-family:Arial,sans-serif;background:var(--paper);text-align:center}
+#prevBox,#nextBox{position:absolute;top:45%;font-size:2rem;background:#fff;border:0;width:2.8rem;height:2.8rem;cursor:pointer;z-index:2}
+#prevBox{left:.5rem}#nextBox{right:.5rem}
+dialog::backdrop{background:rgba(20,12,6,.72)}
+/* Form */
+label small{font-weight:400;color:var(--muted)}
+[aria-invalid]{border-color:#b00020!important;outline:2px solid #b00020}
+#formFallback{font-family:Arial,sans-serif;background:var(--paper);border:1px solid var(--line);padding:1rem}
+#mapError button{margin:.5rem}
+.gallery img,.card img,.hero-media img,.split>img{object-fit:cover}
+@media(prefers-reduced-motion:reduce){#loader{animation:none;display:none}}

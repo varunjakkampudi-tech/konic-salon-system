@@ -1,1 +1,17 @@
-{"name":"konic-salon-system","version":"1.0.0","private":true,"type":"module","description":"Premium static website for KONIC Unisex Saloon, Bhimavaram.","scripts":{"test":"node --test tests/site.test.mjs","validate":"node scripts/validate.mjs","check":"npm test && npm run validate","serve":"python3 -m http.server 4173"}}
+{
+  "name": "konic-salon-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Premium static website for KONIC Unisex Saloon, Bhimavaram.",
+  "scripts": {
+    "test": "node --test tests/site.test.mjs",
+    "validate": "node scripts/validate.mjs",
+    "check": "npm test && npm run validate",
+    "serve": "python3 -m http.server 4173",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}

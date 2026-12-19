@@ -1,0 +1,68 @@
+// Browser-level checks: responsive overflow, contrast, form, menu, lightbox.
+// Needs Chrome: CHROME_PATH env or a puppeteer-downloaded browser.
+import puppeteer from 'puppeteer-core';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join } from 'node:path';
+import assert from 'node:assert';
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
+const server=createServer(async(req,res)=>{let p=decodeURIComponent(new URL(req.url,'http://x').pathname);
+  if(p.startsWith('/konic-salon-system/'))p=p.slice('/konic-salon-system'.length);
+  if(p==='/')p='/index.html';
+  try{const body=await readFile(join(process.cwd(),p));res.writeHead(200,{'content-type':types[extname(p)]||'application/octet-stream'});res.end(body);}
+  catch{const body=await readFile('404.html');res.writeHead(404,{'content-type':'text/html'});res.end(body);}});
+await new Promise(r=>server.listen(0,r));
+const base=`http://127.0.0.1:${server.address().port}/konic-salon-system/`;
+const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+const page=await browser.newPage();
+for(const w of [320,390,768,1024,1440]){
+  await page.setViewport({width:w,height:900});
+  await page.goto(base,{waitUntil:'networkidle0'});
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1);
+  assert.equal(overflow,false,`horizontal overflow at ${w}px`);
+  console.log('responsive ok',w);
+}
+// Contrast: gold eyebrow + WhatsApp button computed colours meet AA 4.5:1.
+const ratios=await page.evaluate(()=>{
+  const lum=(rgb)=>{const c=rgb.match(/\d+/g).slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+  const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+  const eye=getComputedStyle(document.querySelector('.eyebrow'));
+  const wa=getComputedStyle(document.querySelector('.btn.wa'));
+  return [cr(eye.color,'rgb(250,246,239)'),cr(wa.color,wa.backgroundColor)];});
+assert.ok(ratios.every(r=>r>=4.5),`contrast ${ratios}`);console.log('contrast ok',ratios.map(r=>r.toFixed(2)));
+// Form: past date rejected, valid enquiry opens WhatsApp (popup stubbed).
+await page.setViewport({width:390,height:900});await page.goto(base,{waitUntil:'networkidle0'});
+await page.evaluate(()=>{window.__opened=null;window.open=(u)=>{window.__opened=u;return null}});
+await page.type('input[name=name]','Test');await page.select('select[name=service]','Haircut');
+await page.evaluate(()=>{document.querySelector('input[name=date]').value='2020-01-01'});
+await page.click('#bookForm button[type=submit]');
+assert.match(await page.$eval('#formError',e=>e.textContent),/future date/);
+const istToday=await page.evaluate(()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date(Date.now()+864e5)));
+await page.evaluate((d)=>{document.querySelector('input[name=date]').value=d;document.querySelector('input[name=time]').value='20:30'},istToday);
+await page.click('#bookForm button[type=submit]');
+// popup returned null -> fallback link must appear with enquiry URL
+assert.equal(await page.$eval('#formFallback',e=>e.hidden),false);
+assert.match(await page.$eval('#fallbackLink',e=>e.href),/wa\.me\/919030221444/);
+console.log('form ok (past-date rejected, popup fallback shown)');
+// Mobile menu Escape + focus return.
+await page.click('#menuBtn');assert.equal(await page.$eval('#mobileNav',e=>e.classList.contains('open')),true);
+await page.keyboard.press('Escape');
+assert.equal(await page.$eval('#mobileNav',e=>e.classList.contains('open')),false);
+assert.equal(await page.evaluate(()=>document.activeElement.id),'menuBtn');
+console.log('menu ok');
+// Lightbox caption/prev-next/backdrop/focus return.
+await page.evaluate(()=>document.querySelector('.gallery button').scrollIntoView());
+await page.click('.gallery button');
+assert.equal(await page.$eval('#lightbox',e=>e.open),true);
+assert.match(await page.$eval('#boxCaption',e=>e.textContent),/1 of 6/);
+await page.click('#nextBox');assert.match(await page.$eval('#boxCaption',e=>e.textContent),/2 of 6/);
+await page.keyboard.press('ArrowLeft');assert.match(await page.$eval('#boxCaption',e=>e.textContent),/1 of 6/);
+await page.mouse.click(5,5); // backdrop
+assert.equal(await page.$eval('#lightbox',e=>e.open),false);
+console.log('lightbox ok');
+// Nested 404 keeps styles/home rooted.
+const res=await page.goto(base+'deep/nested/page',{waitUntil:'load'});
+assert.equal(res.status(),404);
+assert.match(await page.$eval('a.btn.dark',e=>e.getAttribute('href')),/^\/konic-salon-system\/$/);
+console.log('404 ok');
+await browser.close();server.close();console.log('BROWSER TESTS PASS');

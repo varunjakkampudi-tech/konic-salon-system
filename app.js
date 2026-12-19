@@ -1,26 +1,115 @@
-const $=s=>document.querySelector(s);
-window.addEventListener('load',()=>setTimeout(()=>$('#loader').classList.add('done'),250));
-$('#year').textContent=new Date().getFullYear();
-const menu=$('#menuBtn'),mnav=$('#mobileNav');
-menu.addEventListener('click',()=>{const o=mnav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
-mnav.addEventListener('click',()=>{mnav.classList.remove('open');menu.setAttribute('aria-expanded','false')});
-function openStatus(){const n=new Date(),mins=n.getHours()*60+n.getMinutes(),open=mins>=480&&mins<1260;
-const t=open?'● Open now · Closes 9 PM':'○ Closed now · Opens 8 AM';
-['#openStatus','#openStatus2'].forEach(s=>{const e=$(s);if(e)e.textContent=t});}
-openStatus();setInterval(openStatus,60000);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
-const box=$('#lightbox'),boxImg=$('#boxImg');
-document.querySelectorAll('.gallery button').forEach(b=>b.addEventListener('click',()=>{boxImg.src=b.dataset.full;box.showModal()}));
-$('#closeBox').addEventListener('click',()=>box.close());
-box.addEventListener('click',e=>{if(e.target===box)box.close()});
-$('#loadMap').addEventListener('click',()=>{$('#mapSlot').innerHTML='<iframe title="KONIC Unisex Saloon map" loading="lazy" src="https://www.google.com/maps?q=KONIC+UNISEX+SALOON+Adarsh+Nagar+Bhimavaram+534202&output=embed"></iframe>';$('#loadMap').remove()});
-$('#bookForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
-const name=(f.get('name')||'').trim(),service=f.get('service');
-if(!name||!service){$('#formError').textContent='Please add your name and choose a service.';return}
-$('#formError').textContent='';
-const lines=[`Hello KONIC, I am ${name}.`,`I would like to book: ${service}.`];
-if(f.get('date'))lines.push(`Preferred date: ${f.get('date')}`);
-if(f.get('time'))lines.push(`Preferred time: ${f.get('time')}`);
-if((f.get('message')||'').trim())lines.push(f.get('message').trim());
-window.open('https://wa.me/919030221444?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');});
+import { istParts, openStatusText, validateBooking, bookingMessage, whatsappUrl } from './logic.mjs';
+const $ = (s) => document.querySelector(s);
+
+// Loader: bounded — hide on DOM ready, never wait for full load.
+const hideLoader = () => $('#loader')?.classList.add('done');
+setTimeout(hideLoader, 600);
+window.addEventListener('load', hideLoader);
+
+$('#year').textContent = new Date().getFullYear();
+
+// Mobile menu with Escape + focus return.
+const menu = $('#menuBtn'), mnav = $('#mobileNav');
+function setMenu(open, focusBack = false) {
+  mnav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  if (focusBack) menu.focus();
+}
+menu.addEventListener('click', () => setMenu(!mnav.classList.contains('open')));
+mnav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && mnav.classList.contains('open')) setMenu(false, true);
+});
+
+// Open-now status in salon time (Asia/Kolkata), whatever the visitor's zone.
+function refreshStatus() {
+  const t = openStatusText();
+  ['#openStatus', '#openStatus2'].forEach((s) => { const e = $(s); if (e) e.textContent = t; });
+}
+refreshStatus(); setInterval(refreshStatus, 60000);
+
+// Reveal on scroll; content is visible by default without JS (see CSS .js gate).
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((e) => io.observe(e));
+} else {
+  document.querySelectorAll('.reveal').forEach((e) => e.classList.add('in'));
+}
+
+// Gallery lightbox: caption, prev/next, arrows, backdrop close, focus return.
+const box = $('#lightbox'), boxImg = $('#boxImg'), caption = $('#boxCaption');
+const thumbs = [...document.querySelectorAll('.gallery button')];
+let current = 0, opener = null;
+function show(i) {
+  current = (i + thumbs.length) % thumbs.length;
+  const b = thumbs[current];
+  boxImg.src = b.dataset.full;
+  boxImg.alt = b.dataset.caption || '';
+  caption.textContent = `${b.dataset.caption || ''} (${current + 1} of ${thumbs.length})`;
+}
+thumbs.forEach((b, i) => b.addEventListener('click', () => {
+  opener = b; show(i); box.showModal(); $('#closeBox').focus();
+}));
+$('#prevBox').addEventListener('click', () => show(current - 1));
+$('#nextBox').addEventListener('click', () => show(current + 1));
+$('#closeBox').addEventListener('click', () => box.close());
+box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+box.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') show(current - 1);
+  if (e.key === 'ArrowRight') show(current + 1);
+});
+box.addEventListener('close', () => { opener?.focus(); });
+
+// Map facade with failure detection + retry.
+function loadMap() {
+  const slot = $('#mapSlot'), err = $('#mapError');
+  err.hidden = true;
+  slot.innerHTML = '';
+  const frame = document.createElement('iframe');
+  frame.title = 'KONIC Unisex Saloon map';
+  frame.loading = 'lazy';
+  frame.src = 'https://www.google.com/maps?q=KONIC+UNISEX+SALOON+Adarsh+Nagar+Bhimavaram+534202&output=embed';
+  let settled = false;
+  const fail = () => { if (!settled) { settled = true; slot.innerHTML = ''; err.hidden = false; $('#retryMap').focus(); } };
+  frame.addEventListener('load', () => { settled = true; });
+  frame.addEventListener('error', fail);
+  setTimeout(() => { if (!settled && !frame.contentWindow) fail(); }, 10000);
+  slot.appendChild(frame);
+  $('#loadMap')?.remove();
+}
+$('#loadMap')?.addEventListener('click', loadMap);
+$('#retryMap')?.addEventListener('click', loadMap);
+
+// Booking enquiry -> WhatsApp, with IST validation and popup-blocked fallback.
+const form = $('#bookForm');
+form.elements.date.min = istParts().date;
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  const { ok, errors } = validateBooking(data);
+  ['name', 'service', 'date', 'time'].forEach((f) =>
+    form.elements[f].toggleAttribute('aria-invalid', Boolean(errors[f])));
+  const errBox = $('#formError'), status = $('#formStatus'), fallback = $('#formFallback');
+  if (!ok) {
+    errBox.textContent = Object.values(errors).join(' ');
+    status.textContent = ''; fallback.hidden = true;
+    const first = Object.keys(errors)[0];
+    form.elements[first]?.focus();
+    return;
+  }
+  errBox.textContent = '';
+  const url = whatsappUrl(bookingMessage(data));
+  const win = window.open(url, '_blank', 'noopener');
+  if (!win) {
+    $('#fallbackLink').href = url;
+    fallback.hidden = false;
+    status.textContent = '';
+    $('#fallbackLink').focus();
+  } else {
+    fallback.hidden = true;
+    status.textContent = 'WhatsApp opened with your enquiry. It is not confirmed until the salon replies.';
+  }
+});
