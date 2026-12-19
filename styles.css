@@ -264,7 +264,7 @@ html.js .reveal.in{opacity:1;transform:none}
 h1,h2,h3,p,li,address{overflow-wrap:break-word}
 
 /* Laptop: nav collapses, header stays one line */
-@media(max-width:1400px){header nav{gap:1rem}.header-in{gap:1rem}.head-actions{gap:.8rem}}@media(max-width:1240px){
+@media(max-width:1400px){header nav{gap:.8rem;flex-wrap:nowrap;font-size:.88rem}header nav a{white-space:nowrap}.header-in{gap:.8rem;flex-wrap:nowrap}.head-actions{gap:.6rem}.call{display:none}}@media(max-width:1240px){
   header nav{display:none}
   #menuBtn{display:inline-flex}
   .head-actions{margin-left:auto}
