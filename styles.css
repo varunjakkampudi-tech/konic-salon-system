@@ -57,3 +57,7 @@ form .privacy{margin:0}
 @media(max-width:1400px){header{gap:1rem;padding-inline:2.5vw}nav{gap:1rem;font-size:.86rem}.head-actions{gap:.8rem;font-size:.8rem}.brand small{letter-spacing:.18em}.btn{padding:.75rem 1rem}.hero{gap:2rem;padding-inline:3vw}.eyebrow{letter-spacing:.15em;font-size:.7rem}.cta{gap:.6rem}.cta .btn{padding:.75rem .95rem;font-size:.9rem}}
 @media(max-width:1220px){.hours{display:none}}
 @media(max-width:1120px){.call{display:none}}
+
+/* Prevent 1px horizontal overflow on narrow (320px) viewports */
+html,body{overflow-x:clip;max-width:100%}
+@media(max-width:640px){.strip,.cards,.gallery,footer{grid-template-columns:minmax(0,1fr)}.strip div,.card,.gallery button,footer>div{min-width:0}input,select,textarea{width:100%;min-width:0;max-width:100%}form{padding:1.25rem;min-width:0}.hero-card{left:1rem;right:1rem}.brand small{letter-spacing:.18em}}
