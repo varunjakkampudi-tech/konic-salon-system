@@ -15,7 +15,7 @@ await new Promise(r=>server.listen(0,r));
 const base=`http://127.0.0.1:${server.address().port}/konic-salon-system/`;
 const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
 const page=await browser.newPage();
-for(const w of [320,375,390,768,1024,1344,1440]){
+for(const w of [320,360,375,390,640,641,768,820,1024,1025,1280,1344,1440]){
   await page.setViewport({width:w,height:900});
   await page.goto(base,{waitUntil:'networkidle0'});
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1);
@@ -28,6 +28,43 @@ for(const w of [320,375,390,768,1024,1344,1440]){
   assert.deepEqual(qa,{missing:[],broken:[],clipped:[]},`visual QA ${w} ${JSON.stringify(qa)}`);
   console.log('responsive+visual QA ok',w);
 }
+
+// Visual regression: nav breakpoint, sticky bar, footer, eyebrow, controls.
+for(const w of [390,640,641,768,820,1024,1025,1440]){
+  await page.setViewport({width:w,height:900});await page.goto(base,{waitUntil:'networkidle0'});
+  await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,30))}scrollTo(0,0)});
+  await page.waitForFunction(()=>[...document.images].every(i=>i.complete),{timeout:10000}).catch(()=>{});
+  const v=await page.evaluate(()=>{const vis=e=>!!e&&getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0;
+    const cols=getComputedStyle(document.querySelector('footer')).gridTemplateColumns.split(' ').length;
+    const ctrls=[...document.querySelectorAll('#menuBtn,.card a,.sticky-actions a,footer a')].filter(vis)
+      .map(e=>[e.id||e.textContent.trim().slice(0,20),e.getBoundingClientRect().width,e.getBoundingClientRect().height]);
+    return {menu:vis(document.querySelector('#menuBtn')),deskNav:vis(document.querySelector('header nav')),
+      sticky:vis(document.querySelector('.sticky-actions')),cols,
+      eyebrow:document.querySelector('.hero .eyebrow').textContent.trim(),
+      broken:[...document.images].filter(i=>i.naturalWidth===0).map(i=>i.src),
+      small:ctrls.filter(([,cw,ch])=>ch<44),
+      scrollPadB:parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)||0}});
+  assert.equal(v.menu,w<=1024,`menu visibility ${w} ${JSON.stringify(v)}`);
+  assert.equal(v.deskNav,w>1024,`desktop nav ${w}`);
+  assert.equal(v.sticky,w<=640,`sticky ${w}`);
+  assert.equal(v.cols,w<=640?1:w<=1024?2:4,`footer cols ${w} ${v.cols}`);
+  assert.ok(!v.eyebrow.endsWith('—'),`eyebrow orphan dash ${w}`);
+  assert.deepEqual(v.broken,[],`broken images ${w}`);
+  assert.deepEqual(v.small,[],`control height <44 ${w} ${JSON.stringify(v.small)}`);
+  if(w<=640)assert.ok(v.scrollPadB>=80,`scroll-padding-bottom ${w} ${v.scrollPadB}`);
+  console.log('visual regression ok',w,v.cols+'col footer');
+}
+// Mobile: sticky hidden while menu open; footer copy clears sticky at page bottom.
+await page.setViewport({width:390,height:844});await page.goto(base,{waitUntil:'networkidle0'});
+await page.click('#menuBtn');
+assert.equal(await page.$eval('.sticky-actions',e=>getComputedStyle(e).display),'none','sticky must hide when menu open');
+await page.keyboard.press('Escape');
+assert.notEqual(await page.$eval('.sticky-actions',e=>getComputedStyle(e).display),'none');
+await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));await new Promise(r=>setTimeout(r,300));
+const overlap=await page.evaluate(()=>{const c=document.querySelector('.copy').getBoundingClientRect();
+  const st=document.querySelector('.sticky-actions').getBoundingClientRect();return {copyBottom:c.bottom,stickyTop:st.top}});
+assert.ok(overlap.copyBottom<=overlap.stickyTop+1,`footer/sticky overlap ${JSON.stringify(overlap)}`);
+console.log('sticky menu-hide + footer clearance ok',overlap);
 // 1344px laptop: header + hero must not wrap awkwardly.
 await page.setViewport({width:1344,height:900});await page.goto(base,{waitUntil:'networkidle0'});
 const wrap=await page.evaluate(()=>{const oneLine=(el)=>el.getBoundingClientRect().height<=parseFloat(getComputedStyle(el).lineHeight||'20')*1.6+8;
