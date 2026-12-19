@@ -76,3 +76,7 @@ html,body{overflow-x:clip;max-width:100%}
 header nav{align-items:center!important;flex-wrap:nowrap!important}header nav a{display:inline-flex!important;align-items:center!important;height:44px!important;line-height:1!important;flex:0 0 auto!important}
 
 @media(max-width:1400px){header nav{display:none!important}#menuBtn{display:inline-flex!important;align-items:center;justify-content:center}}
+
+.sticky-actions a,#mobileNav a{min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+
+a,button,summary{min-height:44px}a{display:inline-flex;align-items:center}
