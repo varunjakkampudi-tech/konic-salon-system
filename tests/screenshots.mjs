@@ -23,7 +23,6 @@ const base = `http://127.0.0.1:${server.address().port}/konic-salon-system/`;
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH, args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--force-device-scale-factor=1', '--hide-scrollbars'] });
 const page = await browser.newPage();
 await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-await page.evaluateOnNewDocument(() => { const st=document.createElement('style'); st.textContent='*{scroll-behavior:auto!important;animation:none!important;transition:none!important}'; document.addEventListener('DOMContentLoaded',()=>document.head.append(st)); });
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function settle() {
   await page.evaluate(async () => {
