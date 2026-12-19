@@ -33,7 +33,7 @@ for(const w of [320,360,375,390,640,641,768,820,1024,1025,1280,1344,1440]){
 for(const w of [390,640,641,768,820,1024,1025,1440]){
   await page.setViewport({width:w,height:900});await page.goto(base,{waitUntil:'networkidle0'});
   await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,30))}scrollTo(0,0)});
-  await page.evaluate(async()=>{for(const i of document.images){i.loading='eager';i.scrollIntoView({block:'center',inline:'center'});await new Promise(r=>setTimeout(r,150));}scrollTo(0,0);});await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0),{timeout:30000}).catch(()=>{});
+  await page.evaluate(async()=>{for(const i of document.images){i.loading='eager';const s=i.currentSrc||i.src;i.closest('picture')?.querySelectorAll('source').forEach(x=>x.remove());i.removeAttribute('srcset');i.removeAttribute('sizes');if(i.naturalWidth===0){await new Promise(r=>{i.onload=i.onerror=r;i.src=s;setTimeout(r,5000);});}i.scrollIntoView({block:'center',inline:'center'});await new Promise(r=>setTimeout(r,100));}scrollTo(0,0);});await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0),{timeout:30000}).catch(()=>{});
   const v=await page.evaluate(()=>{const vis=e=>!!e&&getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0;
     const cols=getComputedStyle(document.querySelector('footer')).gridTemplateColumns.split(' ').length;
     const ctrls=[...document.querySelectorAll('#menuBtn,.card a,.sticky-actions a,footer a')].filter(vis)
