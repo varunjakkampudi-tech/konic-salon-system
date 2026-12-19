@@ -6,4 +6,8 @@ for(const s of ['aggregateRating','Walk-in','sanitised'])if(html.includes(s)){co
 for(const f of ['styles.css','app.js','logic.mjs','404.html','robots.txt','sitemap.xml','manifest.webmanifest','favicon.svg','icon-192.png','icon-512.png','images/salon.webp','images/salon-480.webp','images/salon-800.webp','images/reception.webp','images/welcome.webp','images/lounge.webp','images/wash.webp','images/products.webp'])
  if(!existsSync(f)){console.error('missing file',f);fail=1}
 if(/₹/.test(html)){console.error('price found');fail=1}
+const meta=(html.match(/<meta name="description"[^>]*>/)||[''])[0];
+if(/4\.9|229/.test(meta)){console.error('undated rating in meta description');fail=1}
+const strip=(html.match(/<section class="strip"[\s\S]*?<\/section>/)||[''])[0];
+if(!strip.includes('checked 19 Dec 2026')){console.error('highlights rating missing checked date');fail=1}
 console.log(fail?'VALIDATE FAIL':'VALIDATE PASS');process.exit(fail);
