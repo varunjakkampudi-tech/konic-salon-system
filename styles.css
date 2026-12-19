@@ -84,11 +84,8 @@ a,button,summary{min-height:44px}a{display:inline-flex;align-items:center}
 
 
 
-html,body{overflow-x:clip!important;max-width:100%!important}
 *{min-width:0}
-header,main,footer,section{max-width:100%!important;overflow-x:clip}
 .lightbox[hidden],img[src=""],img:not([src]){display:none!important}
-a{display:inline-flex;align-items:center}
 a,button,summary{min-height:44px}
 .sticky-actions a,#mobileNav a{min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #mobileNav.open{display:flex!important;flex-direction:column!important}
