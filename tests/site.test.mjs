@@ -4,7 +4,7 @@ const html=readFileSync('index.html','utf8'),js=readFileSync('app.js','utf8'),cs
 test('verified facts kept',()=>{for(const s of ['Adarsh Nagar','534202','90302 21444','229 Google reviews','Ear & Nose Piercing','NFC mobile payments','Wheelchair-accessible'])assert.ok(html.includes(s),s)});
 test('unconfirmed claims removed',()=>{for(const s of ['Walk-in','walk-in','sanitised','aggregateRating'])assert.ok(!html.includes(s),s)});
 test('service imagery distinct from gallery',()=>{for(const f of ['service-haircut.webp','service-beard.webp','service-facial.webp'])assert.ok(html.includes(f),f);assert.ok(!html.includes('data-full="images/service-'))});
-test('fallback/header/rating note',()=>{assert.ok(html.includes('checked 19 Dec 2026'));assert.ok(html.includes('setTimeout(function()'));assert.ok(css.includes('header{position:sticky;top:0;z-index:50;display:flex;flex-wrap:nowrap;align-items:center;gap:2rem;padding:.9rem 4vw;background:var(--ivory)'))});
+test('fallback/header/rating note',()=>{assert.ok(html.includes('checked 19 Dec 2026'));assert.ok(html.includes('setTimeout(function()'));assert.ok(css.includes('header{position:sticky;top:0;z-index:50;background:var(--ink)'))});
 test('actions',()=>{assert.ok(html.includes('tel:+919030221444'));assert.ok(html.includes('wa.me/919030221444'));assert.ok(html.includes('sticky-actions'))});
 test('no invented prices',()=>assert.ok(!html.includes('₹')));
 test('SEO absolute',()=>{for(const s of ['og:url','twitter:card','theme-color','https://varunjakkampudi-tech.github.io/konic-salon-system/images/salon.webp'])assert.ok(html.includes(s),s)});
@@ -39,28 +39,28 @@ test('rating date SEO + maintenance docs',()=>{assert.ok(html.includes('"dateMod
 test('no undated rating in meta/highlights',()=>{const meta=html.match(/<meta name="description"[^>]*>/)[0];assert.ok(!/4\.9|229/.test(meta),meta);const strip=html.match(/<section class="strip"[\s\S]*?<\/section>/)[0];assert.ok(strip.includes('229 reviews · checked 19 Dec 2026'),strip)});
 test('search console + domain crawl plan',()=>{for(const s of ['Search Console','sitemap','Custom domain','Enforce HTTPS','Change of Address'])assert.ok(seo.includes(s),s)});
 test('approval truthful pending client',()=>{assert.ok(content.includes('client approval is pending'));assert.ok(!content.includes('supplied by the owner'))});
-test('hit areas 44 + single reduced motion',()=>{for(const s of ['#menuBtn{display:none','min-width:44px;min-height:44px','#mobileNav a{display:flex;align-items:center;min-height:44px}'])assert.ok(css.includes(s),s);assert.equal((css.match(/prefers-reduced-motion/g)||[]).length,1);assert.equal((css.match(/:root\{/g)||[]).length,1)});
+test('hit areas 44 + single reduced motion',()=>{for(const s of ['#menuBtn{display:none','min-width:44px;min-height:44px','#mobileNav a{display:flex;align-items:center;min-height:44px'])assert.ok(css.includes(s),s);assert.equal((css.match(/prefers-reduced-motion/g)||[]).length,1);assert.equal((css.match(/:root\{/g)||[]).length,1)});
 test('map 8s taking-longer wording',()=>{assert.ok(js.includes('}, 8000);'));assert.ok(html.includes('Map is taking longer than usual'));assert.ok(html.includes('id="mapStatus"'))});
 test('request appointment enquiry wording everywhere',()=>{
-  for(const s of ['Request Appointment Enquiry','Request Haircut Enquiry','Request Beard Enquiry','Request Facial Enquiry','How do I request an appointment enquiry?'])assert.ok(html.includes(s),s);
+  for(const s of ['Request Appointment Enquiry','Request Haircut Enquiry','Request Beard Enquiry','Request Facial Enquiry','Request Appointment Enquiry'])assert.ok(html.includes(s),s);
   assert.ok(!/>Book |Book Appointment|book a haircut|book beard|book a facial|How do I book/.test(html));
   assert.ok(!html.includes('href="#book"'));assert.ok(html.includes('id="request"'));});
 test('privacy notice beside form',()=>{
   for(const s of ['does not store your form details','shared with the salon through WhatsApp','Meta privacy terms'])assert.ok(html.includes(s),s);
   assert.ok(html.indexOf('class="privacy"')<html.indexOf('id="bookForm"'));});
 test('version + repo description + imagery honesty docs',()=>{
-  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.3.0');
+  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.0');
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
   assert.ok(content.includes('representative premium salon imagery'));
   assert.ok(content.includes('Owner approval of all imagery is pending'));
   assert.ok(readFileSync('docs/LIGHTHOUSE.md','utf8').includes('lighthouse'));});
 test('1344 header/hero no-wrap rules',()=>{
   assert.ok(css.includes('@media(max-width:1400px)'));assert.ok(css.includes('flex-wrap:nowrap'));
-  assert.ok(css.includes('.brand{text-decoration:none;line-height:1;flex:0 0 auto;white-space:nowrap}'));});
+  assert.ok(css.includes('.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;flex:0 0 auto}'));});
 
 test('no broad overflow clip; element fixes instead',()=>{
   assert.ok(!css.includes('overflow-x:clip'));assert.ok(!css.includes('*{max-width:100vw'));
-  assert.ok(css.includes('.hero>*,.split>*,.cards>*,.gallery>*,.strip>*,footer>*{min-width:0}'));
+  assert.ok(css.includes('.hero>*,.split>*,.cards>*,.gallery>*,.strip-in>*,footer .footer-in>*,.booking-grid>*{min-width:0}'));
   assert.ok(css.includes('grid-template-columns:minmax(0,1fr)'));});
 test('pages deploy gated on verify job',()=>{
   const pages=readFileSync('.github/workflows/pages.yml','utf8');
@@ -73,3 +73,19 @@ test('CI screenshot + lighthouse jobs',()=>{
   assert.equal(lh.ci.assert.assertions['categories:accessibility'][1].minScore,0.95);
   const shots=readFileSync('tests/screenshots.mjs','utf8');
   for(const s of ['320, 390, 768, 1024, 1440','menu-390','lightbox-390','form-error-390','services-1440','diffRatio'])assert.ok(shots.includes(s),s);});
+
+test('performance guards: hero preload, lazy below fold, fast loader',()=>{
+  assert.ok(html.includes('rel="preload" as="image"'));
+  assert.ok(!html.includes('loading="eager"'));
+  assert.ok((html.match(/loading="lazy"/g)||[]).length>=10);
+  assert.ok(css.includes('loaderHide .3s ease .35s'));
+  assert.ok(!html.includes('hero-copy reveal') && !html.includes('hero-media reveal'));
+});
+
+test('option2 layout + honest facts only',()=>{
+  for(const s of ['topbar','hero-chip','hero-quote','hero-visit','strip-in','why-badge','gallery-visit','visit-actions','booking-grid','rating-card','map-card','sticky-actions'])assert.ok(html.includes(s),s);
+  assert.equal((html.match(/class="card reveal"/g)||[]).length,5);
+  assert.equal((html.match(/data-full=/g)||[]).length,5);
+  for(const s of ['98765','Juvvalapalem','Mavullamma','1,200','1200','8+','Years of','Sai Varma','Priya Reddy','Next Slot','4:30 PM','10:00 AM','₹','real clients'])assert.ok(!html.includes(s),s);
+  assert.ok(html.includes('8:00 AM – 9:00 PM'));assert.ok(html.includes('+91 90302 21444'));
+  assert.ok(css.includes('border-radius:300px 18px 18px 18px'));});

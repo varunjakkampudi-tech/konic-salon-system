@@ -3,7 +3,7 @@ const $ = (s) => document.querySelector(s);
 
 // Loader: bounded — hide on DOM ready, never wait for full load.
 const hideLoader = () => $('#loader')?.classList.add('done');
-setTimeout(hideLoader, 600);
+setTimeout(hideLoader, 120);
 window.addEventListener('load', hideLoader);
 
 $('#year').textContent = new Date().getFullYear();
@@ -34,7 +34,7 @@ refreshStatus(); setInterval(refreshStatus, 60000);
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
+  }), { threshold: 0, rootMargin: '0px 0px 12% 0px' });
   document.querySelectorAll('.reveal').forEach((e) => io.observe(e));
 } else {
   document.querySelectorAll('.reveal').forEach((e) => e.classList.add('in'));
@@ -113,4 +113,19 @@ form.addEventListener('submit', (e) => {
     fallback.hidden = true;
     status.textContent = 'WhatsApp opened with your enquiry. It is not confirmed until the salon replies.';
   }
+});
+
+// Active nav link follows the section in view; menu closes if resized to desktop.
+const navLinks = [...document.querySelectorAll('header nav a')];
+if ('IntersectionObserver' in window && navLinks.length) {
+  const spy = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  ['home', 'services', 'gallery', 'about', 'reviews', 'location'].forEach((id) => {
+    const s = document.getElementById(id); if (s) spy.observe(s);
+  });
+}
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1400 && mnav.classList.contains('open')) setMenu(false);
 });
