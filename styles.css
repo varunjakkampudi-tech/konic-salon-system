@@ -272,7 +272,7 @@ h1,h2,h3,p,li,address{overflow-wrap:break-word}
 @media(max-width:1120px){.call{display:none}}
 
 /* Tablet */
-@media(max-width:1024px){
+.footer-in{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem}@media(max-width:1024px){
   .tb-addr{display:none}
   .hero-in{grid-template-columns:minmax(0,1fr)}
   .hero-copy{padding-bottom:0}
