@@ -100,3 +100,16 @@ a,button,summary{min-height:44px}
 @media(max-width:1024px){h1{font-size:2.6rem!important}h2{font-size:2rem!important}.brand small{letter-spacing:.14em!important}.hero{padding-left:1.25rem!important;padding-right:1.25rem!important}header{padding-left:1.25rem!important;padding-right:1.25rem!important;gap:1rem!important}}
 @media(max-width:1400px){.head-actions{display:none!important}}
 @media(max-width:640px){.brand strong{white-space:nowrap;letter-spacing:.12em}.brand small{white-space:nowrap;font-size:.44rem;letter-spacing:.08em}}
+/* Option 2 charcoal gold cream */
+html{--ivory:#f7f1e5;--paper:#fffaf0;--espresso:#171512;--muted:#6b5d4f;--gold:#a87c2a;--line:#e3d5bd}
+header{background:#141311;color:#f7f1e5;border-bottom:1px solid #3a332a}
+.brand small{color:#c9a24b}nav a{color:#f7f1e5}.call{color:#c9a24b}.hours{border-color:#3a332a}
+#menuBtn{color:#f7f1e5;border-color:#c9a24b}#mobileNav{background:#141311}#mobileNav a{color:#f7f1e5}
+.hero{background:#141311;color:#f7f1e5}.hero .lead,.hero p{color:#e8ddc9}.hero h1 em{color:#c9a24b}
+.hero .eyebrow{color:#c9a24b}.hero-media img{border-radius:180px 18px 18px 18px;border:1px solid #c9a24b}
+.hero-card{background:#1d1a16;color:#f7f1e5;border-color:#c9a24b;border-radius:14px}
+.btn{border-radius:999px}.btn.dark{background:#c9a24b;border-color:#c9a24b;color:#171512}
+.btn.outline{border-color:#c9a24b;color:inherit;background:transparent}
+.strip{background:#f1e7d3;margin:0;padding:0 4vw}.card{border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(23,21,18,.08)}
+.gallery img,.split>img{border-radius:16px}footer{background:#100f0e}
+#loader{background:#141311;color:#c9a24b}
