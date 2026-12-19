@@ -36,6 +36,7 @@ test('whatsapp message',()=>{const u=whatsappUrl(bookingMessage({name:'A',servic
 
 test('locality consistent Adarsh Nagar',()=>{for(const s of ['<title>KONIC Unisex Saloon, Adarsh Nagar, Bhimavaram','ADARSH NAGAR, BHIMAVARAM','Adarsh Nagar, Bhimavaram 534202'])assert.ok(html.includes(s),s);assert.ok(!html.includes('Saloon, Bhimavaram —'))});
 test('rating date SEO + maintenance docs',()=>{assert.ok(html.includes('"dateModified":"2026-12-19"'));assert.ok(sitemap.includes('<lastmod>2026-12-19</lastmod>'));assert.ok(content.includes('Rating maintenance'));assert.ok(content.includes('aggregateRating'))});
+test('no undated rating in meta/highlights',()=>{const meta=html.match(/<meta name="description"[^>]*>/)[0];assert.ok(!/4\.9|229/.test(meta),meta);const strip=html.match(/<section class="strip"[\s\S]*?<\/section>/)[0];assert.ok(strip.includes('229 reviews · checked 19 Dec 2026'),strip)});
 test('search console + domain crawl plan',()=>{for(const s of ['Search Console','sitemap','Custom domain','Enforce HTTPS','Change of Address'])assert.ok(seo.includes(s),s)});
 test('approval truthful pending client',()=>{assert.ok(content.includes('client approval is pending'));assert.ok(!content.includes('supplied by the owner'))});
 test('hit areas 44 + single reduced motion',()=>{for(const s of ['#menuBtn{display:none','min-width:44px;min-height:44px','#mobileNav a{display:flex;align-items:center;min-height:44px}'])assert.ok(css.includes(s),s);assert.equal((css.match(/prefers-reduced-motion/g)||[]).length,1);assert.equal((css.match(/:root\{/g)||[]).length,1)});
