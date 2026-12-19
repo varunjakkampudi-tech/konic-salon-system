@@ -170,6 +170,6 @@ console.log('lightbox ok');
 // Nested 404 keeps styles/home rooted.
 const res=await page.goto(base+'deep/nested/page',{waitUntil:'load'});
 assert.equal(res.status(),404);
-assert.match(await page.$eval('a.btn.dark',e=>e.getAttribute('href')),/^\/konic-salon-system\/$/);
+assert.match(await page.$eval('a.btn.gold',e=>e.getAttribute('href')),/^\/konic-salon-system\/$/);
 console.log('404 ok');
 await browser.close();server.close();console.log('BROWSER TESTS PASS');
