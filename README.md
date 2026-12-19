@@ -23,8 +23,12 @@ npm run serve
 
 ## Check
 ```bash
-npm run check
+npm run check            # unit tests + content validation
+npm run test:browser     # browser tests (needs Chrome, CHROME_PATH)
+npm run test:screenshots # screenshot regression: 320/390/768/1024/1440 + menu/lightbox/form states
+npm run lighthouse       # Lighthouse CI budgets (lighthouserc.json)
 ```
+CI runs all of the above; Pages deploy is gated on the same verify job.
 
 ## Structure
 ```mermaid

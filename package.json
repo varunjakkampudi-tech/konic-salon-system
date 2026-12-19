@@ -1,6 +1,6 @@
 {
   "name": "konic-salon-system",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "KONIC Unisex Saloon, Adarsh Nagar, Bhimavaram \u2014 premium salon website with WhatsApp appointment enquiries, call and directions.",
@@ -9,7 +9,10 @@
     "validate": "node scripts/validate.mjs",
     "check": "npm test && npm run validate",
     "serve": "python3 -m http.server 4173",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "test:screenshots": "node tests/screenshots.mjs",
+    "test:screenshots:update": "node tests/screenshots.mjs --update",
+    "lighthouse": "npx --yes @lhci/cli@0.14.x autorun"
   },
   "devDependencies": {
     "puppeteer-core": "^23.0.0"

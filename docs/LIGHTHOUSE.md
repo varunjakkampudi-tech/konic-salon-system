@@ -1,6 +1,8 @@
 # Lighthouse QA
 
-Run against the live site (or a local server) before each release:
+CI job `lighthouse` runs Lighthouse CI on every push/PR (budgets in `lighthouserc.json`: Performance >=90 warn, Accessibility/Best Practices >=95 error, SEO >=95 warn) and uploads the report as the `lighthouse-report` artifact. Record measured scores from that artifact in the table below per release.
+
+Manual run against the live site (or a local server) before each release:
 
 ```bash
 npm run serve   # terminal 1, local only

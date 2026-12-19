@@ -49,7 +49,7 @@ test('privacy notice beside form',()=>{
   for(const s of ['does not store your form details','shared with the salon through WhatsApp','Meta privacy terms'])assert.ok(html.includes(s),s);
   assert.ok(html.indexOf('class="privacy"')<html.indexOf('id="bookForm"'));});
 test('version + repo description + imagery honesty docs',()=>{
-  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.1.0');
+  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.2.0');
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
   assert.ok(content.includes('representative premium salon imagery'));
   assert.ok(content.includes('Owner approval of all imagery is pending'));
@@ -57,3 +57,19 @@ test('version + repo description + imagery honesty docs',()=>{
 test('1344 header/hero no-wrap rules',()=>{
   assert.ok(css.includes('@media(max-width:1400px)'));assert.ok(css.includes('flex-wrap:nowrap'));
   assert.ok(css.includes('.brand{text-decoration:none;line-height:1;flex:0 0 auto;white-space:nowrap}'));});
+
+test('no broad overflow clip; element fixes instead',()=>{
+  assert.ok(!css.includes('overflow-x:clip'));assert.ok(!css.includes('*{max-width:100vw'));
+  assert.ok(css.includes('.hero>*,.split>*,.cards>*,.gallery>*,.strip>*,footer>*{min-width:0}'));
+  assert.ok(css.includes('grid-template-columns:minmax(0,1fr)'));});
+test('pages deploy gated on verify job',()=>{
+  const pages=readFileSync('.github/workflows/pages.yml','utf8');
+  assert.ok(pages.includes('verify:'));assert.ok(pages.includes('needs: verify'));
+  assert.ok(pages.includes('npm run test:browser'));assert.ok(pages.includes('npm run test:screenshots'));});
+test('CI screenshot + lighthouse jobs',()=>{
+  const ci=readFileSync('.github/workflows/ci.yml','utf8');
+  for(const s of ['test:screenshots','screenshot-actuals','lighthouse:','@lhci/cli','lighthouse-report'])assert.ok(ci.includes(s),s);
+  const lh=JSON.parse(readFileSync('lighthouserc.json','utf8'));
+  assert.equal(lh.ci.assert.assertions['categories:accessibility'][1].minScore,0.95);
+  const shots=readFileSync('tests/screenshots.mjs','utf8');
+  for(const s of ['320, 390, 768, 1024, 1440','menu-390','lightbox-390','form-error-390','services-1440','diffRatio'])assert.ok(shots.includes(s),s);});
