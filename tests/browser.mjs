@@ -18,7 +18,7 @@ const page=await browser.newPage();
 for(const w of [320,360,375,390,640,641,768,820,1024,1025,1280,1344,1440]){
   await page.setViewport({width:w,height:900});
   await page.goto(base,{waitUntil:'networkidle0'});
-  const overflow=await page.evaluate(()=>({bad:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,els:[...document.querySelectorAll('*')].map(e=>{const r=e.getBoundingClientRect();return[e.tagName+'.'+String(e.className).slice(0,40),Math.round(r.left),Math.round(r.right),Math.round(r.width)]}).filter(([,l,r])=>r>innerWidth+1||l<-1).slice(0,25)}));
+  const overflow=await page.evaluate(()=>({bad:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,els:[...document.querySelectorAll('*')].map(e=>{const r=e.getBoundingClientRect();return[e.tagName+'.'+String(e.className).slice(0,40),Math.round(r.left),Math.round(r.right),Math.round(r.width),e.scrollWidth,e.clientWidth]}).filter(([,l,r,,sw,cw])=>r>innerWidth+1||l<-1||sw>cw+4).slice(0,25)}));
   assert.equal(overflow.bad,false,`horizontal overflow at ${w}px ${JSON.stringify(overflow)}`);
   // Visual QA: every section present, headings/images not clipped or broken.
   const qa=await page.evaluate(()=>{const secs=['home','services','about','gallery','reviews','request','location','contact'];
