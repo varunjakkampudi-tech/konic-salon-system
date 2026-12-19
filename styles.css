@@ -60,4 +60,7 @@ form .privacy{margin:0}
 
 /* Prevent 1px horizontal overflow on narrow (320px) viewports */
 html,body{overflow-x:clip;max-width:100%}
+
+*{min-width:0}img,iframe,video{max-width:100%}header,main,footer,section,.hero,.strip{max-width:100vw;overflow-x:clip}#loader{overflow:hidden}#loader>*{letter-spacing:.2em;text-indent:.2em}.wa-float{max-width:calc(100vw - 2rem)}#mobileNav{max-width:100vw}.lightbox img{max-width:94vw}
+@media(max-width:640px){header{gap:.75rem;padding:.75rem 1rem}.brand strong{font-size:1.35rem}.brand small{font-size:.48rem;letter-spacing:.14em}.hero,.split,.cards,.gallery,.strip{grid-template-columns:minmax(0,1fr)}section,.hero{padding-left:1rem;padding-right:1rem}.cta .btn{white-space:normal;text-align:center}h1{font-size:2.35rem;overflow-wrap:break-word}.eyebrow{letter-spacing:.14em}}
 @media(max-width:640px){.strip,.cards,.gallery,footer{grid-template-columns:minmax(0,1fr)}.strip div,.card,.gallery button,footer>div{min-width:0}input,select,textarea{width:100%;min-width:0;max-width:100%}form{padding:1.25rem;min-width:0}.hero-card{left:1rem;right:1rem}.brand small{letter-spacing:.18em}}
