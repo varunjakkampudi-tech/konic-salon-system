@@ -44,10 +44,10 @@ for(const w of [390,640,641,768,820,1024,1025,1440]){
       broken:[...document.images].filter(i=>i.naturalWidth===0).map(i=>i.src),
       small:ctrls.filter(([,cw,ch])=>ch<44),
       scrollPadB:parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)||0}});
-  assert.equal(v.menu,w<=1024,`menu visibility ${w} ${JSON.stringify(v)}`);
-  assert.equal(v.deskNav,w>1024,`desktop nav ${w}`);
+  assert.equal(v.menu,w<=1400,`menu visibility ${w} ${JSON.stringify(v)}`);
+  assert.equal(v.deskNav,w>1400,`desktop nav ${w}`);
   assert.equal(v.sticky,w<=640,`sticky ${w}`);
-  assert.equal(v.cols,w<=640?1:w<=1024?2:4,`footer cols ${w} ${v.cols}`);
+  assert.equal(v.cols,w<=640?1:w<=1400?2:4,`footer cols ${w} ${v.cols}`);
   assert.ok(!v.eyebrow.endsWith('—'),`eyebrow orphan dash ${w}`);
   assert.deepEqual(v.broken,[],`broken images ${w}`);
   assert.deepEqual(v.small,[],`control height <44 ${w} ${JSON.stringify(v.small)}`);
