@@ -4,7 +4,7 @@ const html=readFileSync('index.html','utf8'),js=readFileSync('app.js','utf8'),cs
 test('verified facts kept',()=>{for(const s of ['Adarsh Nagar','534202','90302 21444','229 Google reviews','Ear & Nose Piercing','NFC mobile payments','Wheelchair-accessible'])assert.ok(html.includes(s),s)});
 test('unconfirmed claims removed',()=>{for(const s of ['Walk-in','walk-in','sanitised','aggregateRating'])assert.ok(!html.includes(s),s)});
 test('service imagery distinct from gallery',()=>{for(const f of ['service-haircut.webp','service-beard.webp','service-facial.webp'])assert.ok(html.includes(f),f);assert.ok(!html.includes('data-full="images/service-'))});
-test('fallback/header/rating note',()=>{assert.ok(html.includes('checked 19 Dec 2026'));assert.ok(html.includes('setTimeout(function()'));assert.ok(css.includes('header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:2rem;padding:.9rem 4vw;background:var(--ivory)'))});
+test('fallback/header/rating note',()=>{assert.ok(html.includes('checked 19 Dec 2026'));assert.ok(html.includes('setTimeout(function()'));assert.ok(css.includes('header{position:sticky;top:0;z-index:50;display:flex;flex-wrap:nowrap;align-items:center;gap:2rem;padding:.9rem 4vw;background:var(--ivory)'))});
 test('actions',()=>{assert.ok(html.includes('tel:+919030221444'));assert.ok(html.includes('wa.me/919030221444'));assert.ok(html.includes('sticky-actions'))});
 test('no invented prices',()=>assert.ok(!html.includes('₹')));
 test('SEO absolute',()=>{for(const s of ['og:url','twitter:card','theme-color','https://varunjakkampudi-tech.github.io/konic-salon-system/images/salon.webp'])assert.ok(html.includes(s),s)});
@@ -32,7 +32,7 @@ test('booking validation',()=>{
   assert.equal(validateBooking({name:'A',service:'Haircut'},now).ok,false);
 });
 test('whatsapp message',()=>{const u=whatsappUrl(bookingMessage({name:'A',service:'Haircut',date:'2026-12-20',time:'11:00'}));
-  assert.ok(u.startsWith('https://wa.me/919030221444?text='));assert.ok(decodeURIComponent(u).includes('Please confirm'))});
+  assert.ok(u.startsWith('https://wa.me/919030221444?text='));assert.ok(decodeURIComponent(u).includes('request an appointment enquiry')&&decodeURIComponent(u).includes('available'))});
 
 test('locality consistent Adarsh Nagar',()=>{for(const s of ['<title>KONIC Unisex Saloon, Adarsh Nagar, Bhimavaram','ADARSH NAGAR, BHIMAVARAM','Adarsh Nagar, Bhimavaram 534202'])assert.ok(html.includes(s),s);assert.ok(!html.includes('Saloon, Bhimavaram —'))});
 test('rating date SEO + maintenance docs',()=>{assert.ok(html.includes('"dateModified":"2026-12-19"'));assert.ok(sitemap.includes('<lastmod>2026-12-19</lastmod>'));assert.ok(content.includes('Rating maintenance'));assert.ok(content.includes('aggregateRating'))});
@@ -41,3 +41,19 @@ test('search console + domain crawl plan',()=>{for(const s of ['Search Console',
 test('approval truthful pending client',()=>{assert.ok(content.includes('client approval is pending'));assert.ok(!content.includes('supplied by the owner'))});
 test('hit areas 44 + single reduced motion',()=>{for(const s of ['#menuBtn{display:none','min-width:44px;min-height:44px','#mobileNav a{display:flex;align-items:center;min-height:44px}'])assert.ok(css.includes(s),s);assert.equal((css.match(/prefers-reduced-motion/g)||[]).length,1);assert.equal((css.match(/:root\{/g)||[]).length,1)});
 test('map 8s taking-longer wording',()=>{assert.ok(js.includes('}, 8000);'));assert.ok(html.includes('Map is taking longer than usual'));assert.ok(html.includes('id="mapStatus"'))});
+test('request appointment enquiry wording everywhere',()=>{
+  for(const s of ['Request Appointment Enquiry','Request Haircut Enquiry','Request Beard Enquiry','Request Facial Enquiry','How do I request an appointment enquiry?'])assert.ok(html.includes(s),s);
+  assert.ok(!/>Book |Book Appointment|book a haircut|book beard|book a facial|How do I book/.test(html));
+  assert.ok(!html.includes('href="#book"'));assert.ok(html.includes('id="request"'));});
+test('privacy notice beside form',()=>{
+  for(const s of ['does not store your form details','shared with the salon through WhatsApp','Meta privacy terms'])assert.ok(html.includes(s),s);
+  assert.ok(html.indexOf('class="privacy"')<html.indexOf('id="bookForm"'));});
+test('version + repo description + imagery honesty docs',()=>{
+  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.1.0');
+  assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
+  assert.ok(content.includes('representative premium salon imagery'));
+  assert.ok(content.includes('Owner approval of all imagery is pending'));
+  assert.ok(readFileSync('docs/LIGHTHOUSE.md','utf8').includes('lighthouse'));});
+test('1344 header/hero no-wrap rules',()=>{
+  assert.ok(css.includes('@media(max-width:1400px)'));assert.ok(css.includes('flex-wrap:nowrap'));
+  assert.ok(css.includes('.brand{text-decoration:none;line-height:1;flex:0 0 auto;white-space:nowrap}'));});

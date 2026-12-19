@@ -15,13 +15,39 @@ await new Promise(r=>server.listen(0,r));
 const base=`http://127.0.0.1:${server.address().port}/konic-salon-system/`;
 const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
 const page=await browser.newPage();
-for(const w of [320,390,768,1024,1440]){
+for(const w of [320,375,390,768,1024,1344,1440]){
   await page.setViewport({width:w,height:900});
   await page.goto(base,{waitUntil:'networkidle0'});
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1);
   assert.equal(overflow,false,`horizontal overflow at ${w}px`);
-  console.log('responsive ok',w);
+  // Visual QA: every section present, headings/images not clipped or broken.
+  const qa=await page.evaluate(()=>{const secs=['home','services','about','gallery','reviews','request','location','contact'];
+    return {missing:secs.filter(id=>!document.getElementById(id)),
+      broken:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src),
+      clipped:[...document.querySelectorAll('h1,h2,h3')].filter(h=>h.scrollWidth>h.clientWidth+1).map(h=>h.textContent.trim())}});
+  assert.deepEqual(qa,{missing:[],broken:[],clipped:[]},`visual QA ${w} ${JSON.stringify(qa)}`);
+  console.log('responsive+visual QA ok',w);
 }
+// 1344px laptop: header + hero must not wrap awkwardly.
+await page.setViewport({width:1344,height:900});await page.goto(base,{waitUntil:'networkidle0'});
+const wrap=await page.evaluate(()=>{const oneLine=(el)=>el.getBoundingClientRect().height<=parseFloat(getComputedStyle(el).lineHeight||'20')*1.6+8;
+  return {brand:oneLine(document.querySelector('.brand small')),
+    nav:[...document.querySelectorAll('header nav a')].every(oneLine),
+    headerH:document.querySelector('header').getBoundingClientRect().height,
+    eyebrow:document.querySelector('.hero .eyebrow').getBoundingClientRect().height}});
+assert.ok(wrap.brand&&wrap.nav&&wrap.headerH<110,`1344 header wrap ${JSON.stringify(wrap)}`);
+console.log('1344 header/hero ok',wrap);
+// Accessibility structure: lang, landmarks, labels, alt, heading order, skip link.
+const a11y=await page.evaluate(()=>{const heads=[...document.querySelectorAll('h1,h2,h3')].map(h=>+h.tagName[1]);
+  return {lang:document.documentElement.lang,main:!!document.querySelector('main'),nav:!!document.querySelector('nav[aria-label]'),
+    skip:!!document.querySelector('.skip'),h1:document.querySelectorAll('h1').length,
+    noAlt:[...document.images].filter(i=>!i.alt.trim()).length,
+    unlabelled:[...document.querySelectorAll('#bookForm input,#bookForm select,#bookForm textarea')].filter(e=>!e.closest('label')).length,
+    orderOk:heads.every((h,i)=>i===0||h<=heads[i-1]+1),
+    privacy:document.body.textContent.includes('does not store your form details'),
+    wording:document.body.textContent.includes('Request Appointment Enquiry')}});
+assert.deepEqual(a11y,{lang:'en',main:true,nav:true,skip:true,h1:1,noAlt:0,unlabelled:0,orderOk:true,privacy:true,wording:true},JSON.stringify(a11y));
+console.log('a11y structure ok');
 // Contrast: gold eyebrow + WhatsApp button computed colours meet AA 4.5:1.
 const ratios=await page.evaluate(()=>{
   const lum=(rgb)=>{const c=rgb.match(/\d+/g).slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
