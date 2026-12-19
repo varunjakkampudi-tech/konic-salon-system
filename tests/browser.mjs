@@ -91,7 +91,7 @@ const ratios=await page.evaluate(()=>{
   const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
   const eye=getComputedStyle(document.querySelector('.eyebrow'));
   const wa=getComputedStyle(document.querySelector('.btn.wa'));
-  return [cr(eye.color,'rgb(250,246,239)'),cr(wa.color,wa.backgroundColor)];});
+  return [cr(eye.color,getComputedStyle(document.querySelector('.hero')).backgroundColor),cr(wa.color,wa.backgroundColor)];});
 assert.ok(ratios.every(r=>r>=4.5),`contrast ${ratios}`);console.log('contrast ok',ratios.map(r=>r.toFixed(2)));
 // Form: past date rejected, valid enquiry opens WhatsApp (popup stubbed).
 await page.setViewport({width:390,height:900});await page.goto(base,{waitUntil:'networkidle0'});
