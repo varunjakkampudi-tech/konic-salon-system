@@ -23,6 +23,7 @@ const base = `http://127.0.0.1:${server.address().port}/konic-salon-system/`;
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH, args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--force-device-scale-factor=1', '--hide-scrollbars'] });
 const page = await browser.newPage();
 await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+await page.evaluateOnNewDocument(() => { const st=document.createElement('style'); st.textContent='*{scroll-behavior:auto!important;animation:none!important;transition:none!important}'; document.addEventListener('DOMContentLoaded',()=>document.head.append(st)); });
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function settle() {
   await page.evaluate(async () => {
@@ -36,9 +37,9 @@ async function settle() {
 }
 const shots = WIDTHS.map(w => ({ name: `home-${w}`, width: w, state: async () => {} }));
 shots.push({ name: 'menu-390', width: 390, state: async () => { await page.click('#menuBtn'); await wait(200); } });
-shots.push({ name: 'lightbox-390', width: 390, state: async () => { await page.evaluate(() => document.querySelector('.gallery button').scrollIntoView()); await page.click('.gallery button'); await wait(300); } });
-shots.push({ name: 'form-error-390', width: 390, state: async () => { await page.evaluate(() => document.querySelector('#bookForm').scrollIntoView()); await page.click('#bookForm button[type=submit]'); await wait(200); } });
-shots.push({ name: 'services-1440', width: 1440, state: async () => { await page.evaluate(() => document.getElementById('services').scrollIntoView()); await wait(200); } });
+shots.push({ name: 'lightbox-390', width: 390, state: async () => { await page.evaluate(() => document.querySelector('.gallery button').scrollIntoView({behavior:'instant',block:'center'})); await page.click('.gallery button'); await wait(300); } });
+shots.push({ name: 'form-error-390', width: 390, state: async () => { await page.evaluate(() => document.querySelector('#bookForm').scrollIntoView({behavior:'instant',block:'center'})); await page.click('#bookForm button[type=submit]'); await wait(200); } });
+shots.push({ name: 'services-1440', width: 1440, state: async () => { await page.evaluate(() => document.getElementById('services').scrollIntoView({behavior:'instant',block:'start'})); await wait(200); } });
 await mkdir('tests/screenshots/baseline', { recursive: true });
 await mkdir('tests/screenshots/actual', { recursive: true });
 async function diffRatio(aBuf, bBuf) {
@@ -56,7 +57,7 @@ async function diffRatio(aBuf, bBuf) {
     return diff / (c.width * c.height);
   }, aBuf.toString('base64'), bBuf.toString('base64'));
 }
-let missing = 0;
+let missing = 0; const failures = [];
 for (const shot of shots) {
   await page.setViewport({ width: shot.width, height: 900 });
   await page.goto(base, { waitUntil: 'networkidle0' });
@@ -68,8 +69,9 @@ for (const shot of shots) {
   if (!existsSync(baselinePath)) { missing++; console.log('MISSING baseline', shot.name); continue; }
   const ratio = await diffRatio(await readFile(baselinePath), png);
   console.log('screenshot', shot.name, 'diff', (ratio * 100).toFixed(3) + '%');
-  assert.ok(ratio <= TOLERANCE, `screenshot regression ${shot.name}: ${(ratio * 100).toFixed(2)}% differ`);
+  if (ratio > TOLERANCE) failures.push(`${shot.name}: ${(ratio * 100).toFixed(2)}% differ`);
 }
 await browser.close(); server.close();
+assert.deepEqual(failures, [], `screenshot regressions: ${failures.join(', ')}`);
 assert.equal(missing, 0, `${missing} screenshot baselines missing - run update and commit`);
 console.log(update ? 'SCREENSHOT BASELINES UPDATED' : 'SCREENSHOT REGRESSION PASS');
