@@ -96,3 +96,5 @@ a,button,summary{min-height:44px}
 
 @media(max-width:1024px){.eyebrow{letter-spacing:.1em!important;overflow-wrap:anywhere!important}.btn{white-space:normal!important;text-align:center!important}.hero,.split{grid-template-columns:minmax(0,1fr)!important}.cards,.gallery,.reviews,.strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero>*,.split>*,.cards>*,.gallery>*,.reviews>*,.strip>*,footer>*{min-width:0!important}section{padding-left:1.25rem!important;padding-right:1.25rem!important}.strip{margin-left:1.25rem!important;margin-right:1.25rem!important}footer{padding-left:1.25rem!important;padding-right:1.25rem!important}body{overflow-wrap:anywhere!important}}
 @media(max-width:640px){.cards,.gallery,.reviews,.strip{grid-template-columns:minmax(0,1fr)!important}}
+
+@media(max-width:1024px){h1{font-size:2.6rem!important}h2{font-size:2rem!important}.brand small{letter-spacing:.14em!important}.hero{padding-left:1.25rem!important;padding-right:1.25rem!important}header{padding-left:1.25rem!important;padding-right:1.25rem!important;gap:1rem!important}}
