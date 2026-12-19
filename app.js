@@ -76,7 +76,7 @@ function loadMap() {
   const fail = () => { if (!settled) { settled = true; slot.innerHTML = ''; err.hidden = false; $('#retryMap').focus(); } };
   frame.addEventListener('load', () => { settled = true; });
   frame.addEventListener('error', fail);
-  setTimeout(() => { if (!settled && !frame.contentWindow) fail(); }, 10000);
+  setTimeout(() => { if (!settled) fail(); }, 3000);
   slot.appendChild(frame);
   $('#loadMap')?.remove();
 }

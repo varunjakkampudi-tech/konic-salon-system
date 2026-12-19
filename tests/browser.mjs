@@ -34,18 +34,55 @@ assert.ok(ratios.every(r=>r>=4.5),`contrast ${ratios}`);console.log('contrast ok
 await page.setViewport({width:390,height:900});await page.goto(base,{waitUntil:'networkidle0'});
 await page.evaluate(()=>{window.__opened=null;window.open=(u)=>{window.__opened=u;return null}});
 await page.type('input[name=name]','Test');await page.select('select[name=service]','Haircut');
-await page.evaluate(()=>{document.querySelector('input[name=date]').value='2020-01-01'});
-await page.click('#bookForm button[type=submit]');
+await page.evaluate(()=>{document.querySelector('input[name=date]').value='2020-01-01';document.querySelector('input[name=time]').value='11:00'});
+await page.$eval('#bookForm button[type=submit]',e=>e.scrollIntoView({block:'center',behavior:'instant'}));await page.click('#bookForm button[type=submit]');
 assert.match(await page.$eval('#formError',e=>e.textContent),/future date/);
 const istToday=await page.evaluate(()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date(Date.now()+864e5)));
 await page.evaluate((d)=>{document.querySelector('input[name=date]').value=d;document.querySelector('input[name=time]').value='20:30'},istToday);
-await page.click('#bookForm button[type=submit]');
+await page.$eval('#bookForm button[type=submit]',e=>e.scrollIntoView({block:'center',behavior:'instant'}));await page.click('#bookForm button[type=submit]');
 // popup returned null -> fallback link must appear with enquiry URL
 assert.equal(await page.$eval('#formFallback',e=>e.hidden),false);
 assert.match(await page.$eval('#fallbackLink',e=>e.href),/wa\.me\/919030221444/);
 console.log('form ok (past-date rejected, popup fallback shown)');
+// Boundary: 20:31 rejected; missing date/time required.
+await page.evaluate((d)=>{document.querySelector('input[name=date]').value=d;document.querySelector('input[name=time]').value='20:31'},istToday);
+await page.$eval('#bookForm button[type=submit]',e=>e.scrollIntoView({block:'center',behavior:'instant'}));await page.click('#bookForm button[type=submit]');
+assert.match(await page.$eval('#formError',e=>e.textContent),/8:30 PM/);
+await page.evaluate(()=>{document.querySelector('input[name=date]').value='';document.querySelector('input[name=time]').value=''});
+await page.$eval('#bookForm button[type=submit]',e=>e.scrollIntoView({block:'center',behavior:'instant'}));await page.click('#bookForm button[type=submit]');
+assert.match(await page.$eval('#formError',e=>e.textContent),/preferred date/);
+assert.match(await page.$eval('#formError',e=>e.textContent),/preferred time/);
+console.log('booking boundary/required ok');
+// Same-day past time with mocked clock (10:00 IST 19 Dec 2026).
+const page2=await browser.newPage();
+await page2.evaluateOnNewDocument(()=>{const Real=Date;const fixed=new Real('2026-12-19T04:30:00Z').getTime();class Mock extends Real{constructor(...a){super(...(a.length?a:[fixed]))}static now(){return fixed}}window.Date=Mock});
+await page2.setViewport({width:390,height:900});await page2.goto(base,{waitUntil:'networkidle0'});
+await page2.type('input[name=name]','Test');await page2.select('select[name=service]','Haircut');
+await page2.evaluate(()=>{document.querySelector('input[name=date]').value='2026-12-19';document.querySelector('input[name=time]').value='09:00'});
+await page2.$eval('#bookForm button[type=submit]',e=>e.scrollIntoView({block:'center',behavior:'instant'}));await page2.click('#bookForm button[type=submit]');
+assert.match(await page2.$eval('#formError',e=>e.textContent),/has passed today/);
+await page2.close();console.log('same-day past ok');
+// Map timeout -> error + retry (maps requests hung via interception).
+await page.setRequestInterception(true);
+const hang=(req)=>{if(req.url().includes('google.com/maps'))return;req.continue().catch(()=>{})};
+page.on('request',hang);
+await page.goto(base,{waitUntil:'load'});
+await page.click('#loadMap');
+await page.waitForFunction(()=>!document.querySelector('#mapError').hidden,{timeout:6000});
+await page.click('#retryMap');
+await page.waitForFunction(()=>!document.querySelector('#mapError').hidden,{timeout:6000});
+page.off('request',hang);await page.setRequestInterception(false);
+console.log('map timeout/retry ok');
+// Module-failure reveal fallback: block app.js, content must reveal by timeout.
+await page.setRequestInterception(true);
+const block=(req)=>{if(req.url().endsWith('/app.js'))req.abort().catch(()=>{});else req.continue().catch(()=>{})};
+page.on('request',block);
+await page.goto(base,{waitUntil:'load'});
+await page.waitForFunction(()=>document.querySelector('.reveal').classList.contains('in'),{timeout:5000});
+page.off('request',block);await page.setRequestInterception(false);
+console.log('module-failure reveal ok');
 // Mobile menu Escape + focus return.
-await page.click('#menuBtn');assert.equal(await page.$eval('#mobileNav',e=>e.classList.contains('open')),true);
+await page.goto(base,{waitUntil:'networkidle0'});await page.click('#menuBtn');assert.equal(await page.$eval('#mobileNav',e=>e.classList.contains('open')),true);
 await page.keyboard.press('Escape');
 assert.equal(await page.$eval('#mobileNav',e=>e.classList.contains('open')),false);
 assert.equal(await page.evaluate(()=>document.activeElement.id),'menuBtn');
