@@ -272,7 +272,7 @@ h1,h2,h3,p,li,address{overflow-wrap:break-word}
 @media(max-width:1120px){.call{display:none}}
 
 /* Tablet */
-.footer-in{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem}@media(max-width:1024px){
+footer{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;max-width:1460px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,3.75rem)}.footer-in{display:contents}@media(max-width:1024px){
   .tb-addr{display:none}
   .hero-in{grid-template-columns:minmax(0,1fr)}
   .hero-copy{padding-bottom:0}
@@ -288,7 +288,7 @@ h1,h2,h3,p,li,address{overflow-wrap:break-word}
   .gallery{grid-template-columns:repeat(3,1fr)}
   .booking-grid{grid-template-columns:1fr 1fr}
   .book-card{grid-column:1/-1}
-  .footer-in{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1fr 1fr}
   .sec-head{flex-direction:column;align-items:flex-start;gap:1rem}
 }
 
@@ -335,7 +335,7 @@ h1,h2,h3,p,li,address{overflow-wrap:break-word}
   .booking-grid{grid-template-columns:minmax(0,1fr)}
   form{grid-template-columns:1fr}
   .book-card,.rating-card,.map-card{padding:1.3rem}
-  .footer-in{grid-template-columns:minmax(0,1fr);gap:1.6rem}
+  footer{grid-template-columns:minmax(0,1fr);gap:1.6rem}
   .copy{padding-bottom:calc(1.6rem + env(safe-area-inset-bottom,0px))}
   .sticky-actions{display:grid;grid-template-columns:1fr 1.25fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--ink);border-top:1px solid var(--line-dark)}
   .sticky-actions a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:52px;padding:.8rem .3rem calc(.8rem + env(safe-area-inset-bottom,0px));color:#f7efdd;text-decoration:none;font-weight:700;font-size:.9rem}
