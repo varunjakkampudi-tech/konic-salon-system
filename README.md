@@ -52,3 +52,8 @@ Work happens on `develop`; sync to `main` only when checks pass.
 ## Repository description
 GitHub repository description (set in repo settings):
 "KONIC Unisex Saloon, Adarsh Nagar, Bhimavaram — premium salon website with WhatsApp appointment enquiries, call and directions."
+
+## Release
+
+v1.3.0 adds screenshot regression baselines, Lighthouse budgets, and a gated Pages deploy.
+
