@@ -22,7 +22,7 @@ for(const w of [320,360,375,390,640,641,768,820,1024,1025,1280,1344,1440]){
   assert.equal(overflow.bad,false,`horizontal overflow at ${w}px ${JSON.stringify(overflow)}`);
   // Visual QA: every section present, headings/images not clipped or broken.
   await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,30))}scrollTo(0,0)});await page.waitForFunction(()=>[...document.images].every(i=>i.complete),{timeout:10000}).catch(()=>{});   const qa=await page.evaluate(()=>{const secs=['home','services','about','gallery','reviews','request','location','contact'];
-    const qa=await page.evaluate(()=>{const secs=['home','about','services','gallery','reviews','visit','book'];return{missing:secs.filter(id=>!document.getElementById(id)),
+    return{missing:secs.filter(id=>!document.getElementById(id)),
       broken:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src),
       clipped:[...document.querySelectorAll('h1,h2,h3')].filter(h=>h.scrollWidth>h.clientWidth+1).map(h=>h.textContent.trim())}});
   assert.deepEqual(qa,{missing:[],broken:[],clipped:[]},`visual QA ${w} ${JSON.stringify(qa)}`);
