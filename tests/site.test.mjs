@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert';import {readFileSync} from 'node:fs';
 import {istParts,isOpenAt,validateBooking,bookingMessage,whatsappUrl} from '../logic.mjs';
-const html=readFileSync('index.html','utf8'),js=readFileSync('app.js','utf8'),css=readFileSync('styles.css','utf8'),nf=readFileSync('404.html','utf8');
+const html=readFileSync('index.html','utf8'),js=readFileSync('app.js','utf8'),css=readFileSync('styles.css','utf8'),nf=readFileSync('404.html','utf8'),content=readFileSync('docs/CONTENT.md','utf8'),seo=readFileSync('docs/SEO.md','utf8'),sitemap=readFileSync('sitemap.xml','utf8');
 test('verified facts kept',()=>{for(const s of ['Adarsh Nagar','534202','90302 21444','229 Google reviews','Ear & Nose Piercing','NFC mobile payments','Wheelchair-accessible'])assert.ok(html.includes(s),s)});
 test('unconfirmed claims removed',()=>{for(const s of ['Walk-in','walk-in','sanitised','aggregateRating'])assert.ok(!html.includes(s),s)});
 test('service imagery distinct from gallery',()=>{for(const f of ['service-haircut.webp','service-beard.webp','service-facial.webp'])assert.ok(html.includes(f),f);assert.ok(!html.includes('data-full="images/service-'))});
@@ -33,3 +33,10 @@ test('booking validation',()=>{
 });
 test('whatsapp message',()=>{const u=whatsappUrl(bookingMessage({name:'A',service:'Haircut',date:'2026-12-20',time:'11:00'}));
   assert.ok(u.startsWith('https://wa.me/919030221444?text='));assert.ok(decodeURIComponent(u).includes('Please confirm'))});
+
+test('locality consistent Adarsh Nagar',()=>{for(const s of ['<title>KONIC Unisex Saloon, Adarsh Nagar, Bhimavaram','ADARSH NAGAR, BHIMAVARAM','Adarsh Nagar, Bhimavaram 534202'])assert.ok(html.includes(s),s);assert.ok(!html.includes('Saloon, Bhimavaram —'))});
+test('rating date SEO + maintenance docs',()=>{assert.ok(html.includes('"dateModified":"2026-12-19"'));assert.ok(sitemap.includes('<lastmod>2026-12-19</lastmod>'));assert.ok(content.includes('Rating maintenance'));assert.ok(content.includes('aggregateRating'))});
+test('search console + domain crawl plan',()=>{for(const s of ['Search Console','sitemap','Custom domain','Enforce HTTPS','Change of Address'])assert.ok(seo.includes(s),s)});
+test('approval truthful pending client',()=>{assert.ok(content.includes('client approval is pending'));assert.ok(!content.includes('supplied by the owner'))});
+test('hit areas 44 + single reduced motion',()=>{for(const s of ['#menuBtn{display:none','min-width:44px;min-height:44px','#mobileNav a{display:flex;align-items:center;min-height:44px}'])assert.ok(css.includes(s),s);assert.equal((css.match(/prefers-reduced-motion/g)||[]).length,1);assert.equal((css.match(/:root\{/g)||[]).length,1)});
+test('map 8s taking-longer wording',()=>{assert.ok(js.includes('}, 8000);'));assert.ok(html.includes('Map is taking longer than usual'));assert.ok(html.includes('id="mapStatus"'))});

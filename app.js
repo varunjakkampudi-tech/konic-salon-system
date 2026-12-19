@@ -65,18 +65,18 @@ box.addEventListener('close', () => { opener?.focus(); });
 
 // Map facade with failure detection + retry.
 function loadMap() {
-  const slot = $('#mapSlot'), err = $('#mapError');
-  err.hidden = true;
+  const slot = $('#mapSlot'), err = $('#mapError'), status = $('#mapStatus');
+  err.hidden = true; if (status) status.hidden = false;
   slot.innerHTML = '';
   const frame = document.createElement('iframe');
   frame.title = 'KONIC Unisex Saloon map';
   frame.loading = 'lazy';
   frame.src = 'https://www.google.com/maps?q=KONIC+UNISEX+SALOON+Adarsh+Nagar+Bhimavaram+534202&output=embed';
   let settled = false;
-  const fail = () => { if (!settled) { settled = true; slot.innerHTML = ''; err.hidden = false; $('#retryMap').focus(); } };
-  frame.addEventListener('load', () => { settled = true; });
+  const fail = () => { if (!settled) { settled = true; slot.innerHTML = ''; if (status) status.hidden = true; err.hidden = false; $('#retryMap').focus(); } };
+  frame.addEventListener('load', () => { settled = true; if (status) status.hidden = true; });
   frame.addEventListener('error', fail);
-  setTimeout(() => { if (!settled) fail(); }, 3000);
+  setTimeout(() => { if (!settled) fail(); }, 8000);
   slot.appendChild(frame);
   $('#loadMap')?.remove();
 }

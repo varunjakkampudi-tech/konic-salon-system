@@ -10,10 +10,10 @@ gallery, reviews summary, opening-hours status and sticky mobile actions.
 - Address: Near Vamsi Krishna Nagar, Adarsh Nagar, Bhimavaram, Andhra Pradesh 534202
 - Phone / WhatsApp: +91 90302 21444
 - Hours: Daily 8 AM – 9 PM
-- Google rating: 4.9 from 229 reviews
+- Google rating: 4.9 from 229 reviews (checked 19 Dec 2026; see rating maintenance in docs/CONTENT.md)
 - Wheelchair-accessible entrance; cards and NFC payments listed on Google
 
-No prices are published on this site; clients confirm details with the salon.
+Client approval of final wording/images is pending. No prices are published on this site; clients confirm details with the salon.
 
 ## Run locally
 ```bash
@@ -41,4 +41,5 @@ Work happens on `develop`; sync to `main` only when checks pass.
 
 ## Docs
 - [Local test pack](docs/LOCAL-TEST.md)
-- [Content sources](docs/CONTENT.md)
+- [Content sources and approval status](docs/CONTENT.md)
+- [Search Console and custom-domain crawl plan](docs/SEO.md)
