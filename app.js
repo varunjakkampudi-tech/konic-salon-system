@@ -114,3 +114,18 @@ form.addEventListener('submit', (e) => {
     status.textContent = 'WhatsApp opened with your enquiry. It is not confirmed until the salon replies.';
   }
 });
+
+// Active nav link follows the section in view; menu closes if resized to desktop.
+const navLinks = [...document.querySelectorAll('header nav a')];
+if ('IntersectionObserver' in window && navLinks.length) {
+  const spy = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  ['home', 'services', 'gallery', 'about', 'reviews', 'location'].forEach((id) => {
+    const s = document.getElementById(id); if (s) spy.observe(s);
+  });
+}
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1400 && mnav.classList.contains('open')) setMenu(false);
+});
