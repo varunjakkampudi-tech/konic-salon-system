@@ -30,16 +30,17 @@ export function timeToMinutes(time) {
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 }
 
-// Returns { ok, errors: {field: message} }. Date/time optional, but a time
-// needs a date, a date cannot be in the past (IST), and a start time must
+// Returns { ok, errors: {field: message} }. Date and time are required;
+// a date cannot be in the past (IST), and a start time must
 // fall between opening and the 8:30 PM last start, not in the past today.
 export function validateBooking({ name, service, date, time }, now = new Date()) {
   const errors = {};
   if (!(name || '').trim()) errors.name = 'Please add your name.';
   if (!service) errors.service = 'Please choose a service.';
   const ist = istParts(now);
+  if (!date) errors.date = 'Please choose a preferred date.';
+  if (!time) errors.time = 'Please choose a preferred time.';
   if (date && date < ist.date) errors.date = 'Please choose today or a future date.';
-  if (time && !date) errors.date = 'Please choose a date for your preferred time.';
   if (time) {
     const mins = timeToMinutes(time);
     if (mins === null || mins < OPEN_MIN || mins > LAST_START_MIN) {
