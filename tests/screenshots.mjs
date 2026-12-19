@@ -9,7 +9,7 @@ import { extname, join } from 'node:path';
 import assert from 'node:assert';
 const update = process.argv.includes('--update');
 const WIDTHS = [320, 390, 768, 1024, 1440];
-const TOLERANCE = 0.03; // background scroll offset under dialog varies ~2.2%
+const TOLERANCE = 0.015;
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const server = createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -23,22 +23,35 @@ const base = `http://127.0.0.1:${server.address().port}/konic-salon-system/`;
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH, args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--force-device-scale-factor=1', '--hide-scrollbars'] });
 const page = await browser.newPage();
 await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+await page.emulateTimezone('Asia/Kolkata');
+// Deterministic: freeze clock (open-now text), kill motion/smooth-scroll, hide loader.
+await page.evaluateOnNewDocument(() => {
+  const fixed = new Date('2026-12-19T10:00:00+05:30').getTime();
+  const RealDate = Date;
+  class FrozenDate extends RealDate { constructor(...a){ super(...(a.length?a:[fixed])); } static now(){ return fixed; } }
+  window.Date = FrozenDate;
+  const st = document.createElement('style');
+  st.textContent = '*{scroll-behavior:auto!important;animation:none!important;transition:none!important}#loader{display:none!important}.reveal{opacity:1!important;transform:none!important}';
+  document.addEventListener('DOMContentLoaded', () => document.head.append(st));
+});
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function settle() {
   await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 20)); }
-    scrollTo(0, 0);
+    for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo({top:y,behavior:'instant'}); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
+    scrollTo({top:0,behavior:'instant'});
+    await document.fonts.ready;
+    await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
     document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));
     const l = document.getElementById('loader'); if (l) l.style.display = 'none';
   });
   await page.waitForFunction(() => [...document.images].every(i => i.complete), { timeout: 10000 }).catch(() => {});
-  await wait(250);
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 }
 const shots = WIDTHS.map(w => ({ name: `home-${w}`, width: w, state: async () => {} }));
 shots.push({ name: 'menu-390', width: 390, state: async () => { await page.click('#menuBtn'); await wait(200); } });
-shots.push({ name: 'lightbox-390', width: 390, state: async () => { await page.evaluate(() => document.querySelector('.gallery button').scrollIntoView()); await page.click('.gallery button'); await wait(300); } });
-shots.push({ name: 'form-error-390', width: 390, state: async () => { await page.evaluate(() => document.querySelector('#bookForm').scrollIntoView()); await page.click('#bookForm button[type=submit]'); await wait(200); } });
-shots.push({ name: 'services-1440', width: 1440, state: async () => { await page.evaluate(() => document.getElementById('services').scrollIntoView()); await wait(200); } });
+shots.push({ name: 'lightbox-390', width: 390, state: async () => { await page.evaluate(() => document.querySelector('.gallery button').scrollIntoView({behavior:'instant',block:'center'})); await page.click('.gallery button'); await wait(300); } });
+shots.push({ name: 'form-error-390', width: 390, state: async () => { await page.evaluate(() => document.querySelector('#bookForm').scrollIntoView({behavior:'instant',block:'center'})); await page.click('#bookForm button[type=submit]'); await wait(200); } });
+shots.push({ name: 'services-1440', width: 1440, state: async () => { await page.evaluate(() => document.getElementById('services').scrollIntoView({behavior:'instant',block:'start'})); await wait(200); } });
 await mkdir('tests/screenshots/baseline', { recursive: true });
 await mkdir('tests/screenshots/actual', { recursive: true });
 async function diffRatio(aBuf, bBuf) {

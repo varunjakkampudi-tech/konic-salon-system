@@ -73,3 +73,11 @@ test('CI screenshot + lighthouse jobs',()=>{
   assert.equal(lh.ci.assert.assertions['categories:accessibility'][1].minScore,0.95);
   const shots=readFileSync('tests/screenshots.mjs','utf8');
   for(const s of ['320, 390, 768, 1024, 1440','menu-390','lightbox-390','form-error-390','services-1440','diffRatio'])assert.ok(shots.includes(s),s);});
+
+test('performance guards: hero preload, lazy below fold, fast loader',()=>{
+  assert.ok(html.includes('rel="preload" as="image"'));
+  assert.ok(!html.includes('loading="eager"'));
+  assert.ok((html.match(/loading="lazy"/g)||[]).length>=10);
+  assert.ok(css.includes('loaderHide .3s ease .35s'));
+  assert.ok(!html.includes('hero-copy reveal') && !html.includes('hero-media reveal'));
+});

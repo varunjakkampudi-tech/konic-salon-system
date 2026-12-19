@@ -3,7 +3,7 @@ const $ = (s) => document.querySelector(s);
 
 // Loader: bounded — hide on DOM ready, never wait for full load.
 const hideLoader = () => $('#loader')?.classList.add('done');
-setTimeout(hideLoader, 600);
+setTimeout(hideLoader, 120);
 window.addEventListener('load', hideLoader);
 
 $('#year').textContent = new Date().getFullYear();
@@ -34,7 +34,7 @@ refreshStatus(); setInterval(refreshStatus, 60000);
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
+  }), { threshold: 0, rootMargin: '0px 0px 12% 0px' });
   document.querySelectorAll('.reveal').forEach((e) => io.observe(e));
 } else {
   document.querySelectorAll('.reveal').forEach((e) => e.classList.add('in'));
