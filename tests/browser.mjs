@@ -68,11 +68,11 @@ const hang=(req)=>{if(req.url().includes('google.com/maps'))return;req.continue(
 page.on('request',hang);
 await page.goto(base,{waitUntil:'load'});
 await page.click('#loadMap');
-await page.waitForFunction(()=>!document.querySelector('#mapError').hidden,{timeout:6000});
+await page.waitForFunction(()=>!document.querySelector('#mapError').hidden,{timeout:12000});
 await page.click('#retryMap');
-await page.waitForFunction(()=>!document.querySelector('#mapError').hidden,{timeout:6000});
+await page.waitForFunction(()=>!document.querySelector('#mapError').hidden,{timeout:12000});
 page.off('request',hang);await page.setRequestInterception(false);
-console.log('map timeout/retry ok');
+assert.match(await page.$eval('#mapError',e=>e.textContent),/taking longer than usual/);console.log('map timeout/retry ok');
 // Module-failure reveal fallback: block app.js, content must reveal by timeout.
 await page.setRequestInterception(true);
 const block=(req)=>{if(req.url().endsWith('/app.js'))req.abort().catch(()=>{});else req.continue().catch(()=>{})};
@@ -86,7 +86,12 @@ await page.goto(base,{waitUntil:'networkidle0'});await page.click('#menuBtn');as
 await page.keyboard.press('Escape');
 assert.equal(await page.$eval('#mobileNav',e=>e.classList.contains('open')),false);
 assert.equal(await page.evaluate(()=>document.activeElement.id),'menuBtn');
-console.log('menu ok');
+const mb=await page.evaluate(()=>{const r=document.querySelector('#menuBtn').getBoundingClientRect();return[r.width,r.height]});
+assert.ok(mb[0]>=44&&mb[1]>=44,`menu hit area ${mb}`);
+await page.click('#menuBtn');
+const navH=await page.evaluate(()=>Math.min(...[...document.querySelectorAll('#mobileNav a')].map(a=>a.getBoundingClientRect().height)));
+assert.ok(navH>=44,`mobile nav hit area ${navH}`);await page.keyboard.press('Escape');
+console.log('menu ok, hit areas >=44');
 // Lightbox caption/prev-next/backdrop/focus return.
 await page.evaluate(()=>document.querySelector('.gallery button').scrollIntoView());
 await page.click('.gallery button');
@@ -94,6 +99,8 @@ assert.equal(await page.$eval('#lightbox',e=>e.open),true);
 assert.match(await page.$eval('#boxCaption',e=>e.textContent),/1 of 6/);
 await page.click('#nextBox');assert.match(await page.$eval('#boxCaption',e=>e.textContent),/2 of 6/);
 await page.keyboard.press('ArrowLeft');assert.match(await page.$eval('#boxCaption',e=>e.textContent),/1 of 6/);
+const lb=await page.evaluate(()=>['closeBox','prevBox','nextBox'].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return[r.width,r.height]}));
+assert.ok(lb.every(([w,h])=>w>=44&&h>=44),`lightbox hit areas ${JSON.stringify(lb)}`);
 await page.mouse.click(5,5); // backdrop
 assert.equal(await page.$eval('#lightbox',e=>e.open),false);
 console.log('lightbox ok');

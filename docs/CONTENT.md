@@ -1,6 +1,36 @@
-# Content Sources
-Business name, address, phone, hours, rating (4.9 / 229), accessibility and
-payment facts verified from the Google Maps listing supplied by the owner
-(19 Dec 2026). No service prices are published because none are listed
-officially; service categories are generic enquiry options only.
-Client approval of final wording/images is pending.
+# Content Sources and Approval Status
+
+Business name, address (Adarsh Nagar, Bhimavaram, Andhra Pradesh 534202),
+phone, hours, rating (4.9 from 229 Google reviews), accessibility and
+payment facts were verified from the Google Maps listing linked for this
+project on 19 Dec 2026. No service prices are published because none are
+listed officially; service categories are generic enquiry options only.
+
+**Approval status: client approval is pending.** The salon owner has not
+yet approved the final wording, images, services list or this website.
+Nothing on the site claims owner approval; do not add such wording until
+the client confirms in writing. Before launch, the client should confirm
+the phone/WhatsApp number, hours, services offered and image use.
+
+## Rating maintenance
+
+Google ratings change. Re-check the Maps listing at least monthly, and
+whenever the salon reports a change. When the rating or review count
+changes, update every occurrence together so the site never disagrees
+with itself:
+
+- `index.html` — meta description, hero rating line, highlights strip and
+  reviews section, including the "checked <date>" note in both places.
+- `index.html` JSON-LD `dateModified` and `sitemap.xml` `<lastmod>` —
+  set both to the re-check date (SEO freshness signal).
+- `README.md` verified-facts list and this file.
+- `tests/site.test.mjs` / `scripts/validate.mjs` expected strings.
+
+Do not add `aggregateRating` structured data for third-party Google
+reviews; the dated, linked rating note is the truthful presentation.
+
+## Locality wording
+
+Use **Adarsh Nagar, Bhimavaram** consistently (title, meta, hero, strip,
+location, footer). "Near Vamsi Krishna Nagar" is only the landmark line
+in the full postal address, not a second locality.
