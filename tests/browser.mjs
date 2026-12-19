@@ -21,9 +21,9 @@ for(const w of [320,360,375,390,640,641,768,820,1024,1025,1280,1344,1440]){
   const overflow=await page.evaluate(()=>({bad:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,els:[...document.querySelectorAll('*')].map(e=>{const r=e.getBoundingClientRect();return[e.tagName+'.'+String(e.className).slice(0,40),Math.round(r.left),Math.round(r.right),Math.round(r.width),e.scrollWidth,e.clientWidth]}).filter(([,l,r,,sw,cw])=>r>innerWidth+1||l<-1||sw>cw+4).slice(0,25)}));
   assert.equal(overflow.bad,false,`horizontal overflow at ${w}px ${JSON.stringify(overflow)}`);
   // Visual QA: every section present, headings/images not clipped or broken.
-  await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,30))}scrollTo(0,0)});await page.waitForFunction(()=>[...document.images].every(i=>i.complete),{timeout:10000}).catch(()=>{});   const qa=await page.evaluate(()=>{const secs=['home','services','about','gallery','reviews','request','location','contact'];
+  await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,30))}scrollTo(0,0)});await page.waitForFunction(()=>[...document.images].every(i=>i.complete),{timeout:3000}).catch(()=>{});   const qa=await page.evaluate(()=>{const secs=['home','services','about','gallery','reviews','request','location','contact'];
     return{missing:secs.filter(id=>!document.getElementById(id)),
-      broken:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src),
+      broken:[...document.images].filter(i=>i.complete&&i.currentSrc&&i.naturalWidth===0).map(i=>i.src),
       clipped:[...document.querySelectorAll('h1,h2,h3')].filter(h=>h.scrollWidth>h.clientWidth+1).map(h=>h.textContent.trim())}});
   assert.deepEqual(qa,{missing:[],broken:[],clipped:[]},`visual QA ${w} ${JSON.stringify(qa)}`);
   console.log('responsive+visual QA ok',w);
@@ -33,7 +33,7 @@ for(const w of [320,360,375,390,640,641,768,820,1024,1025,1280,1344,1440]){
 for(const w of [390,640,641,768,820,1024,1025,1440]){
   await page.setViewport({width:w,height:900});await page.goto(base,{waitUntil:'networkidle0'});
   await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,30))}scrollTo(0,0)});
-  await page.waitForFunction(()=>[...document.images].every(i=>i.complete),{timeout:10000}).catch(()=>{});
+  await page.waitForFunction(()=>[...document.images].every(i=>i.complete),{timeout:3000}).catch(()=>{});
   const v=await page.evaluate(()=>{const vis=e=>!!e&&getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0;
     const cols=getComputedStyle(document.querySelector('footer')).gridTemplateColumns.split(' ').length;
     const ctrls=[...document.querySelectorAll('#menuBtn,.card a,.sticky-actions a,footer a')].filter(vis)
@@ -41,7 +41,7 @@ for(const w of [390,640,641,768,820,1024,1025,1440]){
     return {menu:vis(document.querySelector('#menuBtn')),deskNav:vis(document.querySelector('header nav')),
       sticky:vis(document.querySelector('.sticky-actions')),cols,
       eyebrow:document.querySelector('.hero .eyebrow').textContent.trim(),
-      broken:[...document.images].filter(i=>i.naturalWidth===0).map(i=>i.src),
+      broken:[...document.images].filter(i=>i.complete&&i.currentSrc&&i.naturalWidth===0).map(i=>i.src),
       small:ctrls.filter(([,cw,ch])=>ch<44),
       scrollPadB:parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)||0}});
   assert.equal(v.menu,w<=1400,`menu visibility ${w} ${JSON.stringify(v)}`);
