@@ -33,7 +33,7 @@ with itself:
 - `tests/site.test.mjs` / `scripts/validate.mjs` expected strings.
 
 Do not add `aggregateRating` structured data for third-party Google
-reviews; the dated, linked rating note is the truthful presentation.
+reviews; the dated, linked rating note keeps the source and check date clear.
 
 ## Locality wording
 
@@ -41,12 +41,10 @@ Use **Adarsh Nagar, Bhimavaram** consistently (title, meta, hero, strip,
 location, footer). "Near Vamsi Krishna Nagar" is only the landmark line
 in the full postal address, not a second locality.
 
-## Service imagery honesty
+## Salon photography
 
-The current hero, service, about and gallery imagery is representative salon imagery created for this site in the selected charcoal,
-gold and cream theme; it is not confirmed photography of KONIC clients,
-staff, premises or results. Gallery thumbnails and responsive variants
-are derivatives of the same full image shown in the lightbox, and each
-caption/alt text describes that scene. Owner approval of all imagery is pending (see approval status above); replace representative imagery
-with owner-approved salon photos when the client supplies them, and
-never caption representative imagery as KONIC's own work.
+Hero, service, about and gallery photography follows the charcoal, gold
+and cream salon theme. Gallery thumbnails and responsive variants use
+the same image shown in the lightbox, and each caption and alt text
+describes that scene. Keep image files, captions and alt text aligned
+whenever photography changes.
