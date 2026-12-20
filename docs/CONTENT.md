@@ -12,6 +12,11 @@ Nothing on the site claims owner approval; do not add such wording until
 the client confirms in writing. Before launch, the client should confirm
 the phone/WhatsApp number, hours, services offered and image use.
 
+**Release gate:** do not treat this website as client-approved or a final
+salon launch until the salon owner confirms the facts, copy, services and
+image use in writing. This is an external owner decision and cannot be
+resolved by code or CI.
+
 ## Rating maintenance
 
 Google ratings change. Re-check the Maps listing at least monthly, and
@@ -23,7 +28,7 @@ with itself:
   including the "checked <date>" note in all three places. The meta
   description carries no rating figures, so it never goes stale.
 - `index.html` JSON-LD `dateModified` and `sitemap.xml` `<lastmod>` —
-  set both to the re-check date (SEO freshness signal).
+  set both to the re-check date.
 - `README.md` verified-facts list and this file.
 - `tests/site.test.mjs` / `scripts/validate.mjs` expected strings.
 

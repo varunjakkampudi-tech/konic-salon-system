@@ -69,5 +69,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-report
-          path: .lighthouseci/
-          if-no-files-found: ignore
+          path: .lighthouseci
+          include-hidden-files: true
+          if-no-files-found: error
