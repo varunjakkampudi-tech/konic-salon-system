@@ -38,7 +38,7 @@ test('locality consistent Adarsh Nagar',()=>{for(const s of ['<title>KONIC Unise
 test('rating date SEO + maintenance docs',()=>{assert.ok(html.includes('"dateModified":"2026-12-19"'));assert.ok(sitemap.includes('<lastmod>2026-12-19</lastmod>'));assert.ok(content.includes('Rating maintenance'));assert.ok(content.includes('aggregateRating'))});
 test('no undated rating in meta/highlights',()=>{const meta=html.match(/<meta name="description"[^>]*>/)[0];assert.ok(!/4\.9|229/.test(meta),meta);const strip=html.match(/<section class="strip"[\s\S]*?<\/section>/)[0];assert.ok(strip.includes('229 reviews · checked 19 Dec 2026'),strip)});
 test('search console + domain crawl plan',()=>{for(const s of ['Search Console','sitemap','Custom domain','Enforce HTTPS','Change of Address'])assert.ok(seo.includes(s),s)});
-test('approval truthful pending client',()=>{assert.ok(content.includes('client approval is pending'));assert.ok(!content.includes('supplied by the owner'))});
+test('approval is an explicit owner release gate',()=>{const normalized=content.replace(/\s+/g,' ');assert.ok(normalized.includes('client approval is pending'));assert.ok(normalized.includes('Release gate:'));assert.ok(normalized.includes('cannot be resolved by code or CI'));assert.ok(!normalized.includes('supplied by the owner'))});
 test('hit areas 44 + single reduced motion',()=>{for(const s of ['#menuBtn{display:none','min-width:44px;min-height:44px','#mobileNav a{display:flex;align-items:center;min-height:44px'])assert.ok(css.includes(s),s);assert.equal((css.match(/prefers-reduced-motion/g)||[]).length,1);assert.equal((css.match(/:root\{/g)||[]).length,1)});
 test('map 8s taking-longer wording',()=>{assert.ok(js.includes('}, 8000);'));assert.ok(html.includes('Map is taking longer than usual'));assert.ok(html.includes('id="mapStatus"'))});
 test('request appointment enquiry wording everywhere',()=>{
@@ -49,7 +49,7 @@ test('privacy notice beside form',()=>{
   for(const s of ['does not store your form details','shared with the salon through WhatsApp','Meta privacy terms'])assert.ok(html.includes(s),s);
   assert.ok(html.indexOf('class="privacy"')<html.indexOf('id="bookForm"'));});
 test('version + repo description + imagery honesty docs',()=>{
-  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.0');
+  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.1');
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
   assert.ok(content.includes('representative premium salon imagery'));
   assert.ok(content.includes('Owner approval of all imagery is pending'));
