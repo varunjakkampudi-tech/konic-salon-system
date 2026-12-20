@@ -21,4 +21,6 @@ publish a score that was not measured on the current build.
 
 | Date | URL | Performance | Accessibility | Best Practices | SEO |
 |---|---|---:|---:|---:|---:|
-| Not measured | Live GitHub Pages | — | — | — | — |
+| 2026-12-20 | CI #154 (run 50574498137), local build | 99 | 100 | 100 | 100 |
+
+Median of 3 Lighthouse CI runs in CI #154 on 2026-12-20; Performance ranged 98-99 across runs.
