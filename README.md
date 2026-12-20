@@ -7,8 +7,8 @@
 
 [![CI](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-1.4.5-b08d3e)
-![Unit tests](https://img.shields.io/badge/unit%20tests-30-success)
+![Version](https://img.shields.io/badge/version-1.4.6-b08d3e)
+![Unit tests](https://img.shields.io/badge/unit%20tests-34-success)
 ![Lighthouse budgets](https://img.shields.io/badge/Lighthouse-%E2%89%A595%20gated-success)
 ![HTML5](https://img.shields.io/badge/HTML5-semantic-e34f26?logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-responsive-1572b6?logo=css3&logoColor=white)
@@ -93,7 +93,7 @@ tested directly; `app.js` only wires it to the DOM. If the salon later needs
 real bookings or payments, that logic layer ports unchanged into a framework
 app — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-**Design:** Option 2 — charcoal / gold / cream, premium salon feel, selected
+**Design:** Option 2 — charcoal, gold and cream salon design, selected
 from generated theme options before implementation. Reference screens for
 desktop, tablet and mobile are kept in [`designs/`](designs/README.md) and the
 implemented UI is checked against them route by route and width by width.
@@ -136,7 +136,7 @@ in the WhatsApp conversation with the salon.
 
 ```mermaid
 flowchart LR
-  Push[Push to develop] --> Check[npm run check<br/>30 unit tests + content validator]
+  Push[Push to develop] --> Check[npm run check<br/>34 unit tests + content validator]
   Check --> Browser[Browser tests<br/>headless Chrome]
   Check --> Shots[Screenshot regression<br/>320–1440px + states]
   Check --> LH[Lighthouse CI<br/>budgets in lighthouserc.json]
@@ -184,7 +184,7 @@ npm run serve     # python3 -m http.server 4173
 ## Tests and quality gates
 
 ```bash
-npm run check              # 30 unit tests + content validation (verified facts, no prices)
+npm run check              # 34 unit tests + content validation (verified facts, no prices)
 npm run test:browser       # headless-Chrome behaviour tests (needs Chrome, CHROME_PATH)
 npm run test:screenshots   # screenshot regression: 320/390/768/1024/1440 + menu/lightbox/form states
 npm run lighthouse         # Lighthouse CI budgets (lighthouserc.json)
@@ -192,7 +192,7 @@ npm run lighthouse         # Lighthouse CI budgets (lighthouserc.json)
 
 | Gate | What it proves | Where |
 | --- | --- | --- |
-| Unit tests (30) | IST open/closed boundaries, enquiry validation, WhatsApp message, verified facts, no invented prices, SEO/404/no-JS/accessibility hooks | `tests/site.test.mjs` |
+| Unit tests (34) | IST open/closed boundaries, enquiry validation, WhatsApp message, verified facts, no invented prices, SEO/404/no-JS/accessibility hooks | `tests/site.test.mjs` |
 | Content validator | Required facts present; unconfirmed claims and prices absent; required files exist | `scripts/validate.mjs` |
 | Browser tests | Real Chrome behaviour: menu, lightbox, form errors, map states, overflow checks | `tests/browser.mjs` |
 | Screenshot regression | Pixel-diff against committed baselines at five widths plus interaction states | `tests/screenshots.mjs` |
