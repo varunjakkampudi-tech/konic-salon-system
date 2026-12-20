@@ -43,12 +43,10 @@ in the full postal address, not a second locality.
 
 ## Service imagery honesty
 
-Gallery/about photos are cleaned versions of the salon's Google Maps
-photos. The three service-card images (haircut, beard, facial) are
-representative premium salon imagery created for this site; they are
-not confirmed photographs of KONIC clients, staff or results, and
-their alt text says only "in a premium salon" for that reason.
-Owner approval of all imagery is pending (see approval status
-above); replace service-card images with owner-approved salon photos
-when the client supplies them, and never caption representative
-imagery as KONIC's own work.
+The current hero, service, about and gallery imagery is representative premium salon imagery created for this site in the selected charcoal,
+gold and cream theme; it is not confirmed photography of KONIC clients,
+staff, premises or results. Gallery thumbnails and responsive variants
+are derivatives of the same full image shown in the lightbox, and each
+caption/alt text describes that scene. Owner approval of all imagery is pending (see approval status above); replace representative imagery
+with owner-approved salon photos when the client supplies them, and
+never caption representative imagery as KONIC's own work.

@@ -35,7 +35,7 @@ for(const w of [390,640,641,768,820,1024,1025,1440]){
   await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,30))}scrollTo(0,0)});
   await page.evaluate(async()=>{for(const i of document.images){i.loading='eager';const s=i.currentSrc||i.src;i.closest('picture')?.querySelectorAll('source').forEach(x=>x.remove());i.removeAttribute('srcset');i.removeAttribute('sizes');if(i.naturalWidth===0){await new Promise(r=>{i.onload=i.onerror=r;i.src=s;setTimeout(r,5000);});}i.scrollIntoView({block:'center',inline:'center'});await new Promise(r=>setTimeout(r,100));}scrollTo(0,0);});await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0),{timeout:30000}).catch(()=>{});
   const v=await page.evaluate(()=>{const vis=e=>!!e&&getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0;
-    const cols=getComputedStyle(document.querySelector('footer')).gridTemplateColumns.split(' ').length;
+    const cols=getComputedStyle(document.querySelector('.footer-in')).gridTemplateColumns.split(' ').length;
     const ctrls=[...document.querySelectorAll('#menuBtn,.card a,.sticky-actions a,footer a')].filter(vis)
       .map(e=>[e.id||e.textContent.trim().slice(0,20),e.getBoundingClientRect().width,e.getBoundingClientRect().height]);
     return {menu:vis(document.querySelector('#menuBtn')),deskNav:vis(document.querySelector('header nav')),
@@ -167,6 +167,52 @@ assert.ok(lb.every(([w,h])=>w>=44&&h>=44),`lightbox hit areas ${JSON.stringify(l
 await page.mouse.click(5,5); // backdrop
 assert.equal(await page.$eval('#lightbox',e=>e.open),false);
 console.log('lightbox ok');
+
+// Accessibility reflow: 200% zoom equivalent (1280px at 200% = 640 CSS px,
+// rendered at deviceScaleFactor 2) plus WCAG 1.4.12 text-spacing overrides.
+// This is automated emulation, not a physical-device or screen-reader pass.
+await page.setViewport({width:640,height:900,deviceScaleFactor:2});
+await page.goto(base,{waitUntil:'networkidle0'});
+const zoomAudit=await page.evaluate(()=>({
+  overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,
+  clipped:[...document.querySelectorAll('h1,h2,h3')].filter(h=>h.scrollWidth>h.clientWidth+1).map(h=>h.textContent.trim())}));
+assert.deepEqual(zoomAudit,{overflow:false,clipped:[]},`200% zoom reflow ${JSON.stringify(zoomAudit)}`);
+await page.addStyleTag({content:'*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}'});
+await new Promise(r=>setTimeout(r,150));
+const spacingAudit=await page.evaluate(()=>({
+  overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,
+  clippedText:[...document.querySelectorAll('h1,h2,h3,.btn,.card-link,summary')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.textContent.trim().slice(0,60))}));
+assert.deepEqual(spacingAudit,{overflow:false,clippedText:[]},`text spacing ${JSON.stringify(spacingAudit)}`);
+console.log('200% zoom + text-spacing reflow ok');
+
+// Keyboard-only audit: skip link focus, menu, FAQ disclosure and gallery
+// open/arrow/Escape with focus return. Automated keyboard events only;
+// human assistive-technology verification remains pending in docs.
+await page.setViewport({width:390,height:900,deviceScaleFactor:1});
+await page.goto(base,{waitUntil:'networkidle0'});
+await page.keyboard.press('Tab');
+assert.equal(await page.evaluate(()=>document.activeElement.classList.contains('skip')),true,'first Tab reaches skip link');
+await page.evaluate(()=>document.querySelector('#menuBtn').focus());
+await page.keyboard.press('Enter');
+assert.equal(await page.$eval('#mobileNav',e=>e.classList.contains('open')),true,'Enter opens menu');
+await page.keyboard.press('Escape');
+assert.equal(await page.evaluate(()=>document.activeElement.id),'menuBtn','Escape returns menu focus');
+await page.evaluate(()=>document.querySelector('.faq-grid summary').focus());
+const faqBefore=await page.$eval('.faq-grid details',e=>e.open);
+await page.keyboard.press('Enter');
+assert.notEqual(await page.$eval('.faq-grid details',e=>e.open),faqBefore,'Enter toggles FAQ');
+await page.evaluate(()=>{const b=document.querySelectorAll('.gallery button')[1];b.scrollIntoView({block:'center'});b.focus()});
+await page.keyboard.press('Enter');
+assert.equal(await page.$eval('#lightbox',e=>e.open),true,'Enter opens gallery');
+assert.match(await page.$eval('#boxCaption',e=>e.textContent),/Blow-dry styling \(2 of 5\)/);
+assert.equal(await page.$eval('#boxImg',e=>new URL(e.src).pathname.endsWith('/images/reception.webp')),true);
+await page.keyboard.press('ArrowRight');
+assert.match(await page.$eval('#boxCaption',e=>e.textContent),/Smooth hair finish \(3 of 5\)/);
+await page.keyboard.press('Escape');
+assert.equal(await page.$eval('#lightbox',e=>e.open),false,'Escape closes gallery');
+assert.equal(await page.evaluate(()=>document.activeElement.dataset.full),'images/reception.webp','gallery focus returns to opener');
+console.log('keyboard audit ok');
+
 // Nested 404 keeps styles/home rooted.
 const res=await page.goto(base+'deep/nested/page',{waitUntil:'load'});
 assert.equal(res.status(),404);

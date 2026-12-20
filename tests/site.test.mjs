@@ -49,7 +49,7 @@ test('privacy notice beside form',()=>{
   for(const s of ['does not store your form details','shared with the salon through WhatsApp','Meta privacy terms'])assert.ok(html.includes(s),s);
   assert.ok(html.indexOf('class="privacy"')<html.indexOf('id="bookForm"'));});
 test('version + repo description + imagery honesty docs',()=>{
-  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.1');
+  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.2');
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
   assert.ok(content.includes('representative premium salon imagery'));
   assert.ok(content.includes('Owner approval of all imagery is pending'));
@@ -89,3 +89,48 @@ test('option2 layout + honest facts only',()=>{
   for(const s of ['98765','Juvvalapalem','Mavullamma','1,200','1200','8+','Years of','Sai Varma','Priya Reddy','Next Slot','4:30 PM','10:00 AM','₹','real clients'])assert.ok(!html.includes(s),s);
   assert.ok(html.includes('8:00 AM – 9:00 PM'));assert.ok(html.includes('+91 90302 21444'));
   assert.ok(css.includes('border-radius:300px 18px 18px 18px'));});
+
+
+test('gallery thumbnail, full image, caption and alt describe the same scene',()=>{
+  const expected={
+    salon:"Men's haircut and blow-dry",
+    reception:'Blow-dry styling',
+    wash:'Smooth hair finish',
+    lounge:'Occasion styling',
+    products:'Salon hair-care products'};
+  const buttons=[...html.matchAll(/<button data-full="images\/([a-z]+)\.webp" data-caption="([^"]+)" aria-label="Enlarge photo: ([^"]+)"><img[^>]+src="images\/([a-z]+)-480\.webp" srcset="images\/([a-z]+)-480\.webp 480w, images\/([a-z]+)\.webp 800w"[^>]+alt="([^"]+)"><span>([^<]+)<\/span><\/button>/g)];
+  assert.equal(buttons.length,5);
+  for(const [,base,caption,label,thumb,srcsetThumb,srcsetFull,alt,visible] of buttons){
+    assert.equal(caption,expected[base],base);
+    assert.equal(label,caption,base);
+    assert.deepEqual([thumb,srcsetThumb,srcsetFull],[base,base,base],base);
+    assert.ok(alt.toLowerCase().includes(caption.toLowerCase().replace(' finish','').replace(' styling','')),`${base} alt: ${alt}`);
+    assert.ok(visible.length>2,base);
+  }
+  assert.ok(!html.includes('Styling stations and mirrors'));
+  assert.ok(!html.includes('Products and equipment'));
+});
+
+test('gallery and welcome image variants are square derivatives of the full scene',()=>{
+  const webpSize=(path)=>{
+    const b=readFileSync(path);
+    assert.equal(b.toString('ascii',0,4),'RIFF',path);
+    assert.equal(b.toString('ascii',8,12),'WEBP',path);
+    // VP8 lossy frame header: 14-bit width/height after the 3-byte frame tag + start code.
+    return [b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff];
+  };
+  for(const base of ['salon','reception','wash','lounge','products','welcome']){
+    assert.deepEqual(webpSize(`images/${base}.webp`),[800,800],base);
+    assert.deepEqual(webpSize(`images/${base}-800.webp`),[800,800],`${base}-800`);
+    assert.deepEqual(webpSize(`images/${base}-480.webp`),[480,480],`${base}-480`);
+  }
+});
+
+test('accessibility audit records zoom, text spacing, keyboard and human pending gate',()=>{
+  const a11y=readFileSync('docs/ACCESSIBILITY.md','utf8').replace(/\s+/g,' ');
+  for(const phrase of ['200% zoom','WCAG 1.4.12 text-spacing','keyboard-only','not** a human screen-reader sign-off','NVDA','VoiceOver','physical device'])
+    assert.ok(a11y.includes(phrase),phrase);
+  const browser=readFileSync('tests/browser.mjs','utf8');
+  for(const phrase of ['deviceScaleFactor:2','letter-spacing:.12em','word-spacing:.16em','keyboard audit ok'])
+    assert.ok(browser.includes(phrase),phrase);
+});
