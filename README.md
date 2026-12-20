@@ -22,7 +22,7 @@
 [Google Maps](https://maps.app.goo.gl/LnNCzL6HJsqc2mqq9) ·
 Call / WhatsApp **+91 90302 21444** · Open daily **8 AM – 9 PM**
 
-![KONIC salon styling in the charcoal and gold theme](images/salon.webp)
+![Salon styling scene in the charcoal and gold theme](images/salon.webp)
 
 | Desktop (1440px regression baseline) | Mobile (390px regression baseline) |
 | --- | --- |
