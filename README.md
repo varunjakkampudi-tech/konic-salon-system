@@ -7,7 +7,7 @@
 
 [![CI](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-1.4.9-b08d3e)
+![Version](https://img.shields.io/badge/version-1.4.10-b08d3e)
 ![Unit tests](https://img.shields.io/badge/unit%20tests-34-success)
 ![Lighthouse budgets](https://img.shields.io/badge/Lighthouse-%E2%89%A595%20gated-success)
 ![HTML5](https://img.shields.io/badge/HTML5-semantic-e34f26?logo=html5&logoColor=white)
@@ -162,7 +162,7 @@ passes. Lighthouse runs in CI, not in the Pages `verify` job.
 | `images/` | Responsive WebP imagery (480 / 800 / full widths) |
 | `designs/` | Selected Option 2 design references — see [designs/README.md](designs/README.md) |
 | `tests/` | Unit tests, browser tests, screenshot regression + baselines |
-| `scripts/validate.mjs` | Content validator: verified facts, no prices, no unconfirmed claims |
+| `scripts/validate.mjs` | Content validator: checks required facts and files, selected excluded terms, and published-price symbols |
 | `docs/` | Content sources, accessibility audit, SEO plan, Lighthouse QA, local test pack |
 | `.github/workflows/` | `ci.yml` (tests + screenshots + Lighthouse) and `pages.yml` (gated deploy) |
 
@@ -191,7 +191,7 @@ npm run lighthouse         # Lighthouse CI budgets (lighthouserc.json)
 | Gate | What it proves | Where |
 | --- | --- | --- |
 | Unit tests (34) | IST open/closed boundaries, enquiry validation, WhatsApp message, verified facts, no invented prices, SEO/404/no-JS/accessibility hooks | `tests/site.test.mjs` |
-| Content validator | Required facts present; unconfirmed claims and prices absent; required files exist | `scripts/validate.mjs` |
+| Content validator | Checks required facts and files, selected excluded terms, and published-price symbols | `scripts/validate.mjs` |
 | Browser tests | Real Chrome behaviour: menu, lightbox, form errors, map states, overflow checks | `tests/browser.mjs` |
 | Screenshot regression | Pixel-diff against committed baselines at five widths plus interaction states | `tests/screenshots.mjs` |
 | Lighthouse CI | Performance / Accessibility / Best Practices ≥ 95 (error), SEO ≥ 95 (warn), median of 3 runs | `lighthouserc.json`, [docs/LIGHTHOUSE.md](docs/LIGHTHOUSE.md) |
