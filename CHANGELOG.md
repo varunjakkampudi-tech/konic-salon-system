@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.4.12 — 2026-12-20
+- Illustrative-photography disclosure in FAQ and structured data; alt text, docs and guards updated.
+
 ## v1.4.11 — 2026-12-20
 - Production wording, service FAQ and image captions refined across the site and documentation.
 
