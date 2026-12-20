@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.4.11 — 2026-12-20
 - Production wording, service FAQ and image captions refined across the site and documentation.
 
 ## v1.4.10 — 2026-12-20
