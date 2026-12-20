@@ -103,7 +103,8 @@ form.addEventListener('submit', (e) => {
   }
   errBox.textContent = '';
   const url = whatsappUrl(bookingMessage(data));
-  const win = window.open(url, '_blank', 'noopener');
+  const win = window.open(url, '_blank');
+  if (win) win.opener = null;
   if (!win) {
     $('#fallbackLink').href = url;
     fallback.hidden = false;

@@ -1,13 +1,13 @@
 # KONIC Unisex Saloon — Bhimavaram
 
 > **Look sharp. Feel confident.**
-> Premium static website for **KONIC UNISEX SALOON**, Adarsh Nagar, Bhimavaram —
-> haircut, beard styling, facials and ear & nose piercing, with one-tap call,
-> WhatsApp appointment enquiries and directions from anywhere on the page.
+> Static website for **KONIC UNISEX SALOON**, Adarsh Nagar, Bhimavaram —
+> haircut, beard styling, facials and ear & nose piercing, with call links,
+> WhatsApp appointment enquiries and directions.
 
 [![CI](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-1.4.8-b08d3e)
+![Version](https://img.shields.io/badge/version-1.4.9-b08d3e)
 ![Unit tests](https://img.shields.io/badge/unit%20tests-34-success)
 ![Lighthouse budgets](https://img.shields.io/badge/Lighthouse-%E2%89%A595%20gated-success)
 ![HTML5](https://img.shields.io/badge/HTML5-semantic-e34f26?logo=html5&logoColor=white)
@@ -38,7 +38,7 @@ Call / WhatsApp **+91 90302 21444** · Open daily **8 AM – 9 PM**
 
 Every business fact on the site comes from the salon's Google Maps listing,
 checked **19 Dec 2026** (maintenance process: [docs/CONTENT.md](docs/CONTENT.md)).
-Nothing else is claimed.
+Site copy should not add business claims beyond these verified facts.
 
 | Fact | Verified value |
 | --- | --- |
@@ -61,12 +61,12 @@ details. A custom domain is a future step after client approval
 
 - **Live open/closed status** — computed in `Asia/Kolkata` regardless of the
   visitor's timezone (open 8:00 AM, closes 9:00 PM), shown in hero and location.
-- **WhatsApp appointment enquiries everywhere** — hero, per-service cards,
+- **WhatsApp appointment enquiries at key points** — hero, per-service cards,
   sticky mobile Call / WhatsApp / Directions bar, and a validated enquiry
-  form (name, service, preferred date/time) that composes a ready-to-send
+  form (name, service, preferred date/time) that composes a prefilled
   WhatsApp message. Last enquiry start time 8:30 PM; past dates/times (IST)
   are rejected with inline errors. Nothing is stored or submitted by the site.
-- **Call and directions in one tap** — `tel:` links and Google Maps directions.
+- **Call and directions links** — `tel:` links and Google Maps directions.
 - **Gallery with accessible lightbox** — keyboard support (arrows / Escape),
   captions, focus handling.
 - **Reviews summary** — dated 4.9 / 229 Google rating note, linked to Maps;
@@ -75,10 +75,10 @@ details. A custom domain is a future step after client approval
   with loading, taking-longer and retry states.
 - **Works without JavaScript** — content, call, WhatsApp and directions links
   are static HTML; JS only enhances (menu, lightbox, form, open-now status).
-- **Fast and installable** — hero preload, lazy below-fold images, responsive
+- **Performance and PWA metadata** — hero preload, lazy below-fold images, responsive
   `srcset` WebP (480 / 800 / full), web app manifest, custom 404, sitemap,
   Open Graph / Twitter cards and `HairSalon` JSON-LD.
-- **Accessible by gate, not by hope** — 44px touch targets, AA colour tokens,
+- **Accessibility checks** — 44px touch targets, AA colour tokens,
   reduced-motion support, and Lighthouse accessibility budget ≥ 95 in CI.
 
 ## Why this stack
@@ -86,16 +86,15 @@ details. A custom domain is a future step after client approval
 A single-page salon site does not need a framework, a backend or a database.
 This project is **semantic HTML + modern CSS + vanilla ES modules** with
 **zero runtime dependencies**: the whole experience is static files on
-GitHub Pages, so it loads fast on mid-range phones, costs nothing to host,
-and has no server to secure or maintain. Pure logic (opening hours, enquiry
-validation, WhatsApp message building) is isolated in `logic.mjs` and unit
+GitHub Pages, so there is no custom backend to operate for the site itself.
+Pure logic (opening hours, enquiry validation, WhatsApp message building) is isolated in `logic.mjs` and unit
 tested directly; `app.js` only wires it to the DOM. If the salon later needs
 real bookings or payments, the logic can be reused in a framework app.
 
 **Design:** Option 2 — charcoal, gold and cream salon design, selected
 from generated theme options before implementation. Reference screens for
 desktop, tablet and mobile are kept in [`designs/`](designs/README.md) and the
-implemented UI is checked against them section by section and width by width.
+screenshot regression checks the committed widths and interaction states listed above.
 
 ## Architecture
 
@@ -139,17 +138,17 @@ flowchart LR
   Check --> Browser[Browser tests<br/>headless Chrome]
   Check --> Shots[Screenshot regression<br/>320–1440px + states]
   Check --> LH[Lighthouse CI<br/>budgets in lighthouserc.json]
-  Browser --> Ready{Ready for production}
+  Browser --> Ready{Checks pass}
   Shots --> Ready
   LH --> Ready
-  Ready -->|Sync develop to main| Verify[Pages verify job<br/>same checks]
+  Ready -->|Sync develop to main| Verify[Pages verify job<br/>unit/content + browser + screenshots]
   Verify -->|Pass| Deploy[GitHub Pages deploy]
   Deploy --> Live[Live site]
 ```
 
-Deployment is **gated**: the Pages workflow re-runs checks, browser tests and
+Deployment is **gated**: the Pages workflow re-runs unit/content checks, browser tests and
 screenshot regression in its `verify` job, and `deploy` only runs if verify
-passes.
+passes. Lighthouse runs in CI, not in the Pages `verify` job.
 
 ## Project structure
 
@@ -197,8 +196,9 @@ npm run lighthouse         # Lighthouse CI budgets (lighthouserc.json)
 | Screenshot regression | Pixel-diff against committed baselines at five widths plus interaction states | `tests/screenshots.mjs` |
 | Lighthouse CI | Performance / Accessibility / Best Practices ≥ 95 (error), SEO ≥ 95 (warn), median of 3 runs | `lighthouserc.json`, [docs/LIGHTHOUSE.md](docs/LIGHTHOUSE.md) |
 
-CI runs all of the above on pushes and pull requests to `main` and `develop`;
-the Pages deploy is gated on the same checks.
+CI runs all of the above on pushes and pull requests to `main` and `develop`.
+The Pages deploy is gated on unit/content checks, browser tests and screenshot
+regression; Lighthouse is a CI gate, not a Pages `verify` step.
 
 ## Deployment
 
