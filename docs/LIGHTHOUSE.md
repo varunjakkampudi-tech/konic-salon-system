@@ -13,8 +13,8 @@ npx --yes lighthouse http://localhost:4173/ --preset=desktop \
   --only-categories=performance,accessibility,best-practices,seo --quiet
 ```
 
-Budgets to hold: Performance >=95, Accessibility >=95,
-Best Practices >=95, SEO >=95 on mobile emulation; no accessibility
+Budgets to hold on mobile emulation: Performance >=95 (error),
+Accessibility >=95 (error), Best Practices >=95 (error), SEO >=95 (warn); no accessibility
 audit failures for contrast, labels, names or heading order.
 Record the date, URL and four scores here after each run; do not
 publish a score that was not measured on the current build.
@@ -22,5 +22,6 @@ publish a score that was not measured on the current build.
 | Date | URL | Performance | Accessibility | Best Practices | SEO |
 |---|---|---:|---:|---:|---:|
 | 2026-12-20 | CI #154 (run 50574498137), local build | 99 | 100 | 100 | 100 |
+| 2026-12-20 | CI #247 (v1.4.8), local build | 98 | 100 | 100 | 100 |
 
 Median of 3 Lighthouse CI runs in CI #154 on 2026-12-20; Performance ranged 98-99 across runs.
