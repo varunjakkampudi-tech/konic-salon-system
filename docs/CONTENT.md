@@ -43,7 +43,7 @@ in the full postal address, not a second locality.
 
 ## Service imagery honesty
 
-The current hero, service, about and gallery imagery is representative premium salon imagery created for this site in the selected charcoal,
+The current hero, service, about and gallery imagery is representative salon imagery created for this site in the selected charcoal,
 gold and cream theme; it is not confirmed photography of KONIC clients,
 staff, premises or results. Gallery thumbnails and responsive variants
 are derivatives of the same full image shown in the lightbox, and each
