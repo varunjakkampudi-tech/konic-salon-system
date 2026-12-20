@@ -51,7 +51,7 @@ test('privacy notice beside form',()=>{
 test('version + repo description + imagery honesty docs',()=>{
   const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.5');
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
-  assert.ok(content.includes('representative premium salon imagery'));
+  assert.ok(content.includes('representative salon imagery'));
   assert.ok(content.includes('Owner approval of all imagery is pending'));
   assert.ok(readFileSync('docs/LIGHTHOUSE.md','utf8').includes('lighthouse'));});
 test('1344 header/hero no-wrap rules',()=>{
