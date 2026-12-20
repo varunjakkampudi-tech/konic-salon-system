@@ -7,7 +7,7 @@
 
 [![CI](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-1.4.11-b08d3e)
+![Version](https://img.shields.io/badge/version-1.4.12-b08d3e)
 ![Unit tests](https://img.shields.io/badge/unit%20tests-34-success)
 ![Lighthouse budgets](https://img.shields.io/badge/Lighthouse-%E2%89%A595%20gated-success)
 ![HTML5](https://img.shields.io/badge/HTML5-semantic-e34f26?logo=html5&logoColor=white)
@@ -22,7 +22,7 @@
 [Google Maps](https://maps.app.goo.gl/LnNCzL6HJsqc2mqq9) ·
 Call / WhatsApp **+91 90302 21444** · Open daily **8 AM – 9 PM**
 
-![KONIC salon styling in the charcoal and gold theme](images/salon.webp)
+![Salon styling scene in the charcoal and gold theme](images/salon.webp)
 
 | Desktop (1440px regression baseline) | Mobile (390px regression baseline) |
 | --- | --- |
