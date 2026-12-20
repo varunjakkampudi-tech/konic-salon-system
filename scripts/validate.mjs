@@ -1,6 +1,6 @@
 import {readFileSync,existsSync} from 'node:fs';
 const html=readFileSync('index.html','utf8');let fail=0;
-const need=['KONIC UNISEX SALOON','tel:+919030221444','wa.me/919030221444','maps.app.goo.gl/LnNCzL6HJsqc2mqq9','4.9','229','8 AM','Ear &amp; Nose Piercing','og:url','twitter:card','theme-color'];
+const need=['KONIC UNISEX SALOON','tel:+919030221444','wa.me/919030221444','maps.app.goo.gl/LnNCzL6HJsqc2mqq9','4.9','229','8 AM','Ear &amp; Nose Piercing','og:url','twitter:card','theme-color','Are these photos of KONIC?','photos on this site are illustrative'];
 for(const s of need)if(!html.includes(s)){console.error('missing',s);fail=1}
 const docs=['README.md','CHANGELOG.md','CONTRIBUTING.md','docs/CONTENT.md','designs/README.md'].map(f=>readFileSync(f,'utf8')).join('\n');
 for(const s of ['aggregateRating','Walk-in','sanitised'])if(html.includes(s)){console.error('unconfirmed claim',s);fail=1}
