@@ -49,7 +49,7 @@ test('privacy notice beside form',()=>{
   for(const s of ['does not store your form details','shared with the salon through WhatsApp','Meta privacy terms'])assert.ok(html.includes(s),s);
   assert.ok(html.indexOf('class="privacy"')<html.indexOf('id="bookForm"'));});
 test('version + repo description + imagery honesty docs',()=>{
-  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.2');
+  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.3');
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
   assert.ok(content.includes('representative premium salon imagery'));
   assert.ok(content.includes('Owner approval of all imagery is pending'));
@@ -96,7 +96,7 @@ test('gallery thumbnail, full image, caption and alt describe the same scene',()
     salon:"Men's haircut and blow-dry",
     reception:'Blow-dry styling',
     wash:'Smooth hair finish',
-    lounge:'Occasion styling',
+    lounge:'Ear piercing',
     products:'Salon hair-care products'};
   const buttons=[...html.matchAll(/<button data-full="images\/([a-z]+)\.webp" data-caption="([^"]+)" aria-label="Enlarge photo: ([^"]+)"><img[^>]+src="images\/([a-z]+)-480\.webp" srcset="images\/([a-z]+)-480\.webp 480w, images\/([a-z]+)\.webp 800w"[^>]+alt="([^"]+)"><span>([^<]+)<\/span><\/button>/g)];
   assert.equal(buttons.length,5);
@@ -128,7 +128,7 @@ test('gallery and welcome image variants are square derivatives of the full scen
 
 test('accessibility audit records zoom, text spacing, keyboard and human pending gate',()=>{
   const a11y=readFileSync('docs/ACCESSIBILITY.md','utf8').replace(/\s+/g,' ');
-  for(const phrase of ['200% zoom','WCAG 1.4.12 text-spacing','keyboard-only','not** a human screen-reader sign-off','NVDA','VoiceOver','physical device'])
+  for(const phrase of ['200% zoom','WCAG 1.4.12 text-spacing','keyboard-only','not** a human screen-reader sign-off','NVDA','VoiceOver','physical device','first invalid field'])
     assert.ok(a11y.includes(phrase),phrase);
   const browser=readFileSync('tests/browser.mjs','utf8');
   for(const phrase of ['deviceScaleFactor:2','letter-spacing:.12em','word-spacing:.16em','keyboard audit ok'])
