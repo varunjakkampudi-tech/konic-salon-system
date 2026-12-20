@@ -204,7 +204,7 @@ assert.notEqual(await page.$eval('.faq-grid details',e=>e.open),faqBefore,'Enter
 await page.evaluate(()=>{const b=document.querySelectorAll('.gallery button')[1];b.scrollIntoView({block:'center'});b.focus()});
 await page.keyboard.press('Enter');
 assert.equal(await page.$eval('#lightbox',e=>e.open),true,'Enter opens gallery');
-assert.match(await page.$eval('#boxCaption',e=>e.textContent),/Blow-dry styling \(2 of 5\)/);
+assert.match(await page.$eval('#boxCaption',e=>e.textContent),/Women's blow-dry styling \(2 of 5\)/);
 assert.equal(await page.$eval('#boxImg',e=>new URL(e.src).pathname.endsWith('/images/reception.webp')),true);
 await page.keyboard.press('ArrowRight');
 assert.match(await page.$eval('#boxCaption',e=>e.textContent),/Smooth hair finish \(3 of 5\)/);
