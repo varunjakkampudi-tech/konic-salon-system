@@ -118,7 +118,7 @@ assert.match(await page.$eval('#formError',e=>e.textContent),/preferred time/);
 console.log('booking boundary/required ok');
 // Same-day past time with mocked clock (10:00 IST 19 Dec 2026).
 const page2=await browser.newPage();
-await page2.evaluateOnNewDocument(()=>{const Real=Date;const fixed=new Real('2026-12-19T04:30:00Z').getTime();class Mock extends Real{constructor(...a){super(...(a.length?a:[fixed]))}static now(){return fixed}}window.Date=Mock});
+await page2.evaluateOnNewDocument(()=>{const Real=Date;const fixed=new Real('2026-12-19T04:30:00Z').getTime();class FixedDate extends Real{constructor(...a){super(...(a.length?a:[fixed]))}static now(){return fixed}}window.Date=FixedDate});
 await page2.setViewport({width:390,height:900});await page2.goto(base,{waitUntil:'networkidle0'});
 await page2.type('input[name=name]','Test');await page2.select('select[name=service]','Haircut');
 await page2.evaluate(()=>{document.querySelector('input[name=date]').value='2026-12-19';document.querySelector('input[name=time]').value='09:00'});

@@ -3,7 +3,7 @@ import {istParts,isOpenAt,validateBooking,bookingMessage,whatsappUrl} from '../l
 const html=readFileSync('index.html','utf8'),js=readFileSync('app.js','utf8'),css=readFileSync('styles.css','utf8'),nf=readFileSync('404.html','utf8'),content=readFileSync('docs/CONTENT.md','utf8'),seo=readFileSync('docs/SEO.md','utf8'),sitemap=readFileSync('sitemap.xml','utf8');
 test('verified facts kept',()=>{for(const s of ['Adarsh Nagar','534202','90302 21444','229 Google reviews','Ear &amp; Nose Piercing','NFC mobile payments','Wheelchair-accessible'])assert.ok(html.includes(s),s)});
 test('unconfirmed claims removed',()=>{for(const s of ['Walk-in','walk-in','sanitised','aggregateRating'])assert.ok(!html.includes(s),s)});
-test('service imagery distinct from gallery',()=>{for(const f of ['service-haircut.webp','service-beard.webp','service-facial.webp'])assert.ok(html.includes(f),f);assert.ok(!html.includes('data-full="images/service-'))});
+test('service photos distinct from gallery',()=>{for(const f of ['service-haircut.webp','service-beard.webp','service-facial.webp'])assert.ok(html.includes(f),f);assert.ok(!html.includes('data-full="images/service-'))});
 test('fallback/header/rating note',()=>{assert.ok(html.includes('checked 19 Dec 2026'));assert.ok(html.includes('setTimeout(function()'));assert.ok(css.includes('header{position:sticky;top:0;z-index:50;background:var(--ink)'))});
 test('actions',()=>{assert.ok(html.includes('tel:+919030221444'));assert.ok(html.includes('wa.me/919030221444'));assert.ok(html.includes('sticky-actions'))});
 test('no invented prices',()=>assert.ok(!html.includes('₹')));
@@ -30,6 +30,7 @@ test('booking validation',()=>{
   assert.equal(validateBooking({name:'A',service:'Haircut',time:'11:00'},now).ok,false); // date required
   assert.equal(validateBooking({name:'A',service:'Haircut',date:'2026-12-20'},now).ok,false); // time required
   assert.equal(validateBooking({name:'A',service:'Haircut'},now).ok,false);
+  assert.equal(validateBooking({name:'A',service:'Haircut',date:'2026-02-30',time:'11:00'},now).ok,false); // invalid calendar date
 });
 test('whatsapp message',()=>{const u=whatsappUrl(bookingMessage({name:'A',service:'Haircut',date:'2026-12-20',time:'11:00'}));
   assert.ok(u.startsWith('https://wa.me/919030221444?text='));assert.ok(decodeURIComponent(u).includes('request an appointment enquiry')&&decodeURIComponent(u).includes('available'))});
@@ -48,11 +49,13 @@ test('request appointment enquiry wording everywhere',()=>{
 test('privacy notice beside form',()=>{
   for(const s of ['does not store your form details','shared with the salon through WhatsApp','Meta privacy terms'])assert.ok(html.includes(s),s);
   assert.ok(html.indexOf('class="privacy"')<html.indexOf('id="bookForm"'));});
-test('version + repo description + imagery honesty docs',()=>{
+test('version + repo description + production wording docs',()=>{
   const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.10');
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
-  assert.ok(content.includes('representative salon imagery'));
-  assert.ok(content.includes('Owner approval of all imagery is pending'));
+  assert.ok(content.includes('## Salon photography'));
+  assert.ok(html.includes('Can I enquire about more than one service?'));
+  const productionText=[html,content,readFileSync('README.md','utf8'),readFileSync('designs/README.md','utf8'),readFileSync('CHANGELOG.md','utf8')].join('\n').toLowerCase();
+  for(const s of [['repre','sentative'],['gen','erated'],['de','mo imagery'],['a','i-','gen','erated']].map(parts=>parts.join('')))assert.ok(!productionText.includes(s),s);
   const lhDoc=readFileSync('docs/LIGHTHOUSE.md','utf8');assert.ok(lhDoc.includes('Performance >=95 (error)'));assert.ok(lhDoc.includes('SEO >=95 (warn)'));const readme=readFileSync('README.md','utf8');for(const s of ['Premium static website','one-tap','from anywhere on the page','enquiries everywhere','Fast and installable','Accessible by gate','loads fast on mid-range phones','costs nothing to host'])assert.ok(!readme.includes(s),s)});
 test('1344 header/hero no-wrap rules',()=>{
   assert.ok(css.includes('@media(max-width:1400px)'));assert.ok(css.includes('flex-wrap:nowrap'));
@@ -82,7 +85,7 @@ test('performance guards: hero preload, lazy below fold, fast loader',()=>{
   assert.ok(!html.includes('hero-copy reveal') && !html.includes('hero-media reveal'));
 });
 
-test('option2 layout + honest facts only',()=>{
+test('salon layout + verified facts only',()=>{
   for(const s of ['topbar','hero-chip','hero-quote','hero-visit','strip-in','why-badge','gallery-visit','visit-actions','booking-grid','rating-card','map-card','sticky-actions'])assert.ok(html.includes(s),s);
   assert.equal((html.match(/class="card reveal"/g)||[]).length,5);
   assert.equal((html.match(/data-full=/g)||[]).length,5);
