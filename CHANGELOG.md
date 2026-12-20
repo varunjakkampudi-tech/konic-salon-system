@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.4.13 — 2026-12-20
+- Service worker for offline use, llms.txt, humans.txt and .well-known/security.txt added; release documentation, validator and tests updated.
+
 ## v1.4.12 — 2026-12-20
 - Illustrative-photography disclosure added to the FAQ; README and social-image alt text, content documentation, validator and tests updated to state that the images may not show KONIC premises, staff or clients.
 
