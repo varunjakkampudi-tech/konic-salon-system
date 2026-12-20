@@ -90,8 +90,7 @@ GitHub Pages, so it loads fast on mid-range phones, costs nothing to host,
 and has no server to secure or maintain. Pure logic (opening hours, enquiry
 validation, WhatsApp message building) is isolated in `logic.mjs` and unit
 tested directly; `app.js` only wires it to the DOM. If the salon later needs
-real bookings or payments, that logic layer ports unchanged into a framework
-app — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+real bookings or payments, the logic can be reused in a framework app.
 
 **Design:** Option 2 — charcoal, gold and cream salon design, selected
 from generated theme options before implementation. Reference screens for
@@ -213,7 +212,6 @@ the Pages deploy is gated on the same checks.
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md) — stack rationale, module boundaries, enquiry and CI flows
 - [Content sources and approval status](docs/CONTENT.md) — verified facts, rating maintenance, imagery honesty
 - [Design references](designs/README.md) — selected Option 2 screens, desktop / tablet / mobile
 - [Local test pack](docs/LOCAL-TEST.md) — manual checks before a release
