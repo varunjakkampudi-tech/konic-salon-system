@@ -11,7 +11,7 @@ test('SEO absolute',()=>{for(const s of ['og:url','twitter:card','theme-color','
 test('404 rooted',()=>{assert.ok(nf.includes('/konic-salon-system/styles.css'));assert.ok(nf.includes('href="/konic-salon-system/"'))});
 test('no-JS visible + bounded loader',()=>{assert.ok(html.includes('<noscript>'));assert.ok(css.includes('html.js .reveal'));assert.ok(css.includes('loaderHide'))});
 test('AA colours',()=>{assert.ok(css.includes('--gold:#7a5a28'));assert.ok(css.includes('--wa:#0f6b34'))});
-test('lightbox/menu/map hooks',()=>{for(const s of ['prevBox','nextBox','boxCaption','retryMap','formFallback'])assert.ok(html.includes(s)&&js.includes(s),s);assert.ok(js.includes("e.key === 'Escape'"))});
+test('lightbox/menu/map hooks',()=>{for(const s of ['prevBox','nextBox','boxCaption','retryMap','formFallback'])assert.ok(html.includes(s)&&js.includes(s),s);assert.ok(js.includes("e.key === 'Escape'"));assert.ok(js.includes("window.open(url, '_blank')"));assert.ok(js.includes('win.opener = null'));assert.ok(!js.includes("window.open(url, '_blank', 'noopener')"))});
 test('images dimensions/srcset',()=>{assert.ok((html.match(/srcset=/g)||[]).length>=10);assert.ok((html.match(/width=/g)||[]).length>=10)});
 // IST = UTC+5:30. 02:30Z = 08:00 IST (opens), 15:30Z = 21:00 IST (closes).
 test('open-now IST boundaries',()=>{
@@ -19,7 +19,7 @@ test('open-now IST boundaries',()=>{
   assert.equal(isOpenAt(479),false);assert.equal(isOpenAt(480),true);
   assert.equal(isOpenAt(1259),true);assert.equal(isOpenAt(1260),false);
   assert.equal(istParts(new Date('2026-12-19T18:45:00Z')).date,'2026-12-20');});
-const now=new Date('2026-12-20T04:30:00Z'); // 10:00 IST 19 Dec
+const now=new Date('2026-12-20T04:30:00Z'); // 10:00 IST 20 Dec
 test('booking validation',()=>{
   assert.equal(validateBooking({name:'A',service:'Haircut',date:'2026-12-18'},now).ok,false); // past IST date
   assert.equal(validateBooking({name:'A',service:'Haircut',date:'2026-12-20',time:'09:00'},now).ok,false); // past today
@@ -53,7 +53,7 @@ test('version + repo description + imagery honesty docs',()=>{
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
   assert.ok(content.includes('representative salon imagery'));
   assert.ok(content.includes('Owner approval of all imagery is pending'));
-  assert.ok(readFileSync('docs/LIGHTHOUSE.md','utf8').includes('lighthouse'));});
+  const lhDoc=readFileSync('docs/LIGHTHOUSE.md','utf8');assert.ok(lhDoc.includes('Performance >=95 (error)'));assert.ok(lhDoc.includes('SEO >=95 (warn)'));const readme=readFileSync('README.md','utf8');for(const s of ['Premium static website','one-tap','from anywhere on the page','enquiries everywhere','Fast and installable','Accessible by gate','loads fast on mid-range phones','costs nothing to host'])assert.ok(!readme.includes(s),s)});
 test('1344 header/hero no-wrap rules',()=>{
   assert.ok(css.includes('@media(max-width:1400px)'));assert.ok(css.includes('flex-wrap:nowrap'));
   assert.ok(css.includes('.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;flex:0 0 auto}'));});
@@ -94,7 +94,7 @@ test('option2 layout + honest facts only',()=>{
 test('gallery thumbnail, full image, caption and alt describe the same scene',()=>{
   const expected={
     salon:"Men's haircut and blow-dry",
-    reception:'Blow-dry styling',
+    reception:"Women's blow-dry styling",
     wash:'Smooth hair finish',
     lounge:'Ear piercing',
     products:'Salon hair-care products'};
