@@ -12,7 +12,7 @@ should still complete the checklist below before claiming that.
 |---|---|
 | Skip link, landmarks, heading order | Present; one h1, section h2s, card h3s |
 | Header / mobile menu | aria-expanded/controls, Escape closes, focus returns to button (browser-tested) |
-| Form labels and errors | Every field labelled; error region role=alert, status role=status, focus moves to error summary |
+| Form labels and errors | Every field labelled; error region role=alert, status role=status, focus moves to the first invalid field; if the WhatsApp popup is blocked, focus moves to the fallback link |
 | Lightbox | Native dialog, labelled prev/next/close, caption text, Escape close, focus return |
 | Open/closed + map status | role=status announcements; map error role=alert with retry |
 | FAQ | Native details/summary, keyboard operable, 44px targets, visible focus |
