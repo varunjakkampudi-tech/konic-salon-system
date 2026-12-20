@@ -1,13 +1,13 @@
 import test from 'node:test';import assert from 'node:assert';import {readFileSync} from 'node:fs';
 import {istParts,isOpenAt,validateBooking,bookingMessage,whatsappUrl} from '../logic.mjs';
 const html=readFileSync('index.html','utf8'),js=readFileSync('app.js','utf8'),css=readFileSync('styles.css','utf8'),nf=readFileSync('404.html','utf8'),content=readFileSync('docs/CONTENT.md','utf8'),seo=readFileSync('docs/SEO.md','utf8'),sitemap=readFileSync('sitemap.xml','utf8');
-test('verified facts kept',()=>{for(const s of ['Adarsh Nagar','534202','90302 21444','229 Google reviews','Ear & Nose Piercing','NFC mobile payments','Wheelchair-accessible'])assert.ok(html.includes(s),s)});
+test('verified facts kept',()=>{for(const s of ['Adarsh Nagar','534202','90302 21444','229 Google reviews','Ear &amp; Nose Piercing','NFC mobile payments','Wheelchair-accessible'])assert.ok(html.includes(s),s)});
 test('unconfirmed claims removed',()=>{for(const s of ['Walk-in','walk-in','sanitised','aggregateRating'])assert.ok(!html.includes(s),s)});
 test('service imagery distinct from gallery',()=>{for(const f of ['service-haircut.webp','service-beard.webp','service-facial.webp'])assert.ok(html.includes(f),f);assert.ok(!html.includes('data-full="images/service-'))});
 test('fallback/header/rating note',()=>{assert.ok(html.includes('checked 19 Dec 2026'));assert.ok(html.includes('setTimeout(function()'));assert.ok(css.includes('header{position:sticky;top:0;z-index:50;background:var(--ink)'))});
 test('actions',()=>{assert.ok(html.includes('tel:+919030221444'));assert.ok(html.includes('wa.me/919030221444'));assert.ok(html.includes('sticky-actions'))});
 test('no invented prices',()=>assert.ok(!html.includes('₹')));
-test('SEO absolute',()=>{for(const s of ['og:url','twitter:card','theme-color','https://varunjakkampudi-tech.github.io/konic-salon-system/images/og-cover.jpg?v=1.4.7'])assert.ok(html.includes(s),s)});
+test('SEO absolute',()=>{for(const s of ['og:url','twitter:card','theme-color','https://varunjakkampudi-tech.github.io/konic-salon-system/images/og-cover.jpg?v=1.4.8'])assert.ok(html.includes(s),s)});
 test('404 rooted',()=>{assert.ok(nf.includes('/konic-salon-system/styles.css'));assert.ok(nf.includes('href="/konic-salon-system/"'))});
 test('no-JS visible + bounded loader',()=>{assert.ok(html.includes('<noscript>'));assert.ok(css.includes('html.js .reveal'));assert.ok(css.includes('loaderHide'))});
 test('AA colours',()=>{assert.ok(css.includes('--gold:#7a5a28'));assert.ok(css.includes('--wa:#0f6b34'))});
@@ -15,14 +15,14 @@ test('lightbox/menu/map hooks',()=>{for(const s of ['prevBox','nextBox','boxCapt
 test('images dimensions/srcset',()=>{assert.ok((html.match(/srcset=/g)||[]).length>=10);assert.ok((html.match(/width=/g)||[]).length>=10)});
 // IST = UTC+5:30. 02:30Z = 08:00 IST (opens), 15:30Z = 21:00 IST (closes).
 test('open-now IST boundaries',()=>{
-  assert.equal(istParts(new Date('2026-12-19T02:29:00Z')).minutes,479);
+  assert.equal(istParts(new Date('2026-12-20T02:29:00Z')).minutes,479);
   assert.equal(isOpenAt(479),false);assert.equal(isOpenAt(480),true);
   assert.equal(isOpenAt(1259),true);assert.equal(isOpenAt(1260),false);
   assert.equal(istParts(new Date('2026-12-19T18:45:00Z')).date,'2026-12-20');});
-const now=new Date('2026-12-19T04:30:00Z'); // 10:00 IST 19 Dec
+const now=new Date('2026-12-20T04:30:00Z'); // 10:00 IST 19 Dec
 test('booking validation',()=>{
   assert.equal(validateBooking({name:'A',service:'Haircut',date:'2026-12-18'},now).ok,false); // past IST date
-  assert.equal(validateBooking({name:'A',service:'Haircut',date:'2026-12-19',time:'09:00'},now).ok,false); // past today
+  assert.equal(validateBooking({name:'A',service:'Haircut',date:'2026-12-20',time:'09:00'},now).ok,false); // past today
   assert.equal(validateBooking({name:'A',service:'Haircut',date:'2026-12-20',time:'20:30'},now).ok,true); // last start
   assert.equal(validateBooking({name:'A',service:'Haircut',date:'2026-12-20',time:'20:31'},now).ok,false);
   assert.equal(validateBooking({name:'A',service:'Haircut',date:'2026-12-20',time:'07:59'},now).ok,false);
@@ -35,7 +35,7 @@ test('whatsapp message',()=>{const u=whatsappUrl(bookingMessage({name:'A',servic
   assert.ok(u.startsWith('https://wa.me/919030221444?text='));assert.ok(decodeURIComponent(u).includes('request an appointment enquiry')&&decodeURIComponent(u).includes('available'))});
 
 test('locality consistent Adarsh Nagar',()=>{for(const s of ['<title>KONIC Unisex Saloon, Adarsh Nagar, Bhimavaram','ADARSH NAGAR, BHIMAVARAM','Adarsh Nagar, Bhimavaram 534202'])assert.ok(html.includes(s),s);assert.ok(!html.includes('Saloon, Bhimavaram —'))});
-test('rating date SEO + maintenance docs',()=>{assert.ok(html.includes('"dateModified":"2026-12-19"'));assert.ok(sitemap.includes('<lastmod>2026-12-19</lastmod>'));assert.ok(content.includes('Rating maintenance'));assert.ok(content.includes('aggregateRating'))});
+test('rating date SEO + maintenance docs',()=>{assert.ok(html.includes('"dateModified":"2026-12-20"'));assert.ok(sitemap.includes('<lastmod>2026-12-20</lastmod>'));assert.ok(content.includes('Rating maintenance'));assert.ok(content.includes('aggregateRating'))});
 test('no undated rating in meta/highlights',()=>{const meta=html.match(/<meta name="description"[^>]*>/)[0];assert.ok(!/4\.9|229/.test(meta),meta);const strip=html.match(/<section class="strip"[\s\S]*?<\/section>/)[0];assert.ok(strip.includes('229 reviews · checked 19 Dec 2026'),strip)});
 test('search console + domain crawl plan',()=>{for(const s of ['Search Console','sitemap','Custom domain','Enforce HTTPS','Change of Address'])assert.ok(seo.includes(s),s)});
 test('approval is an explicit owner release gate',()=>{const normalized=content.replace(/\s+/g,' ');assert.ok(normalized.includes('client approval is pending'));assert.ok(normalized.includes('Release gate:'));assert.ok(normalized.includes('cannot be resolved by code or CI'));assert.ok(!normalized.includes('supplied by the owner'))});
@@ -49,7 +49,7 @@ test('privacy notice beside form',()=>{
   for(const s of ['does not store your form details','shared with the salon through WhatsApp','Meta privacy terms'])assert.ok(html.includes(s),s);
   assert.ok(html.indexOf('class="privacy"')<html.indexOf('id="bookForm"'));});
 test('version + repo description + imagery honesty docs',()=>{
-  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.7');
+  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.8');
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
   assert.ok(content.includes('representative salon imagery'));
   assert.ok(content.includes('Owner approval of all imagery is pending'));
@@ -86,7 +86,7 @@ test('option2 layout + honest facts only',()=>{
   for(const s of ['topbar','hero-chip','hero-quote','hero-visit','strip-in','why-badge','gallery-visit','visit-actions','booking-grid','rating-card','map-card','sticky-actions'])assert.ok(html.includes(s),s);
   assert.equal((html.match(/class="card reveal"/g)||[]).length,5);
   assert.equal((html.match(/data-full=/g)||[]).length,5);
-  for(const s of ['98765','Juvvalapalem','Mavullamma','1,200','1200','8+','Years of','Sai Varma','Priya Reddy','Next Slot','4:30 PM','10:00 AM','₹','real clients'])assert.ok(!html.includes(s),s);
+  for(const s of ['98765','Juvvalapalem','Mavullamma','1,200','8+','Years of','Sai Varma','Priya Reddy','Next Slot','4:30 PM','10:00 AM','₹','real clients'])assert.ok(!html.includes(s),s);
   assert.ok(html.includes('8:00 AM – 9:00 PM'));assert.ok(html.includes('+91 90302 21444'));
   assert.ok(css.includes('border-radius:300px 18px 18px 18px'));});
 

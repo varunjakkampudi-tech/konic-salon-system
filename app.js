@@ -127,5 +127,5 @@ if ('IntersectionObserver' in window && navLinks.length) {
   });
 }
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 1400 && mnav.classList.contains('open')) setMenu(false);
+  if (window.innerWidth > 1240 && mnav.classList.contains('open')) setMenu(false);
 });

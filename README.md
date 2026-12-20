@@ -7,7 +7,7 @@
 
 [![CI](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-1.4.7-b08d3e)
+![Version](https://img.shields.io/badge/version-1.4.8-b08d3e)
 ![Unit tests](https://img.shields.io/badge/unit%20tests-34-success)
 ![Lighthouse budgets](https://img.shields.io/badge/Lighthouse-%E2%89%A595%20gated-success)
 ![HTML5](https://img.shields.io/badge/HTML5-semantic-e34f26?logo=html5&logoColor=white)
@@ -22,7 +22,7 @@
 [Google Maps](https://maps.app.goo.gl/LnNCzL6HJsqc2mqq9) ·
 Call / WhatsApp **+91 90302 21444** · Open daily **8 AM – 9 PM**
 
-![KONIC Unisex Saloon — salon interior](images/salon.webp)
+![Representative salon imagery in the KONIC charcoal and gold theme](images/salon.webp)
 
 | Desktop (1440px regression baseline) | Mobile (390px regression baseline) |
 | --- | --- |
@@ -47,7 +47,7 @@ Nothing else is claimed.
 | Phone / WhatsApp | **+91 90302 21444** (`tel:+919030221444`, `wa.me/919030221444`) |
 | Hours | Daily **8 AM – 9 PM** (Asia/Kolkata) |
 | Google rating | **4.9 from 229 reviews** (checked 19 Dec 2026) |
-| Services (enquiry categories) | Haircut · Beard styling · Facial · Ear & nose piercing |
+| Services (enquiry categories) | Haircut · Beard styling · Facial · Ear & nose piercing · Styling & finish |
 | Accessibility / payments | Wheelchair-accessible entrance; cards and NFC mobile payments listed on Google |
 | Prices | **No prices are published** — none are listed officially, so the site invents none. Clients confirm details with the salon. |
 
@@ -95,7 +95,7 @@ real bookings or payments, the logic can be reused in a framework app.
 **Design:** Option 2 — charcoal, gold and cream salon design, selected
 from generated theme options before implementation. Reference screens for
 desktop, tablet and mobile are kept in [`designs/`](designs/README.md) and the
-implemented UI is checked against them route by route and width by width.
+implemented UI is checked against them section by section and width by width.
 
 ## Architecture
 
@@ -164,7 +164,7 @@ passes.
 | `designs/` | Selected Option 2 design references — see [designs/README.md](designs/README.md) |
 | `tests/` | Unit tests, browser tests, screenshot regression + baselines |
 | `scripts/validate.mjs` | Content validator: verified facts, no prices, no unconfirmed claims |
-| `docs/` | Architecture, content sources, SEO plan, Lighthouse QA, local test pack |
+| `docs/` | Content sources, accessibility audit, SEO plan, Lighthouse QA, local test pack |
 | `.github/workflows/` | `ci.yml` (tests + screenshots + Lighthouse) and `pages.yml` (gated deploy) |
 
 ## Run locally

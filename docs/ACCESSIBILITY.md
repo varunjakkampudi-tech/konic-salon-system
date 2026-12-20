@@ -1,6 +1,6 @@
 # Accessibility Audit Record
 
-Date: 20 Dec 2026 · Build: v1.4.7 gallery/accessibility fix · Method:
+Date: 20 Dec 2026 · Build: v1.4.8 · Method:
 automated browser checks (including zoom/text-spacing emulation and
 synthetic keyboard events) plus keyboard/ARIA code audit. This is **not** a
 human screen-reader sign-off; a person using NVDA/JAWS/VoiceOver/TalkBack

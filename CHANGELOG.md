@@ -1,0 +1,17 @@
+# Changelog
+
+## v1.4.8 — 2026-12-20
+- Documentation wording fixes: README framework-reuse claim, removed links to
+  non-existent architecture/deployment docs, corrected Lighthouse budget wording.
+
+## v1.4.6 — 2026-12-20
+- Full wording audit: unverified claims removed, verified facts only.
+
+## v1.4.5 — 2026-12-20
+- New Open Graph / Twitter cover image with fresh metadata URL.
+
+## v1.4.4 — 2026-12-20
+- Dark theme-synced service image variants (white-background fix).
+
+## v1.4.3 — 2026-12-20
+- Ear-piercing imagery matched to card, gallery and alt text.
