@@ -1,0 +1,5 @@
+Contact: https://github.com/varunjakkampudi-tech/konic-salon-system/security/advisories/new
+Expires: 2027-06-20T00:00:00Z
+Preferred-Languages: en
+Canonical: https://varunjakkampudi-tech.github.io/konic-salon-system/.well-known/security.txt
+Policy: https://github.com/varunjakkampudi-tech/konic-salon-system/blob/main/SECURITY.md

@@ -7,7 +7,7 @@ test('service photos distinct from gallery',()=>{for(const f of ['service-haircu
 test('fallback/header/rating note',()=>{assert.ok(html.includes('checked 19 Dec 2026'));assert.ok(html.includes('setTimeout(function()'));assert.ok(css.includes('header{position:sticky;top:0;z-index:50;background:var(--ink)'))});
 test('actions',()=>{assert.ok(html.includes('tel:+919030221444'));assert.ok(html.includes('wa.me/919030221444'));assert.ok(html.includes('sticky-actions'))});
 test('no invented prices',()=>assert.ok(!html.includes('₹')));
-test('SEO absolute',()=>{for(const s of ['og:url','twitter:card','theme-color','https://varunjakkampudi-tech.github.io/konic-salon-system/images/og-cover.jpg?v=1.4.12'])assert.ok(html.includes(s),s)});
+test('SEO absolute',()=>{for(const s of ['og:url','twitter:card','theme-color','https://varunjakkampudi-tech.github.io/konic-salon-system/images/og-cover.jpg?v=1.4.13'])assert.ok(html.includes(s),s)});
 test('404 rooted',()=>{assert.ok(nf.includes('/konic-salon-system/styles.css'));assert.ok(nf.includes('href="/konic-salon-system/"'))});
 test('no-JS visible + bounded loader',()=>{assert.ok(html.includes('<noscript>'));assert.ok(css.includes('html.js .reveal'));assert.ok(css.includes('loaderHide'))});
 test('AA colours',()=>{assert.ok(css.includes('--gold:#7a5a28'));assert.ok(css.includes('--wa:#0f6b34'))});
@@ -50,13 +50,13 @@ test('privacy notice beside form',()=>{
   for(const s of ['does not store your form details','shared with the salon through WhatsApp','Meta privacy terms'])assert.ok(html.includes(s),s);
   assert.ok(html.indexOf('class="privacy"')<html.indexOf('id="bookForm"'));});
 test('version + repo description + production wording docs',()=>{
-  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.12');
+  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.13');
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
   assert.ok(content.includes('## Salon photography'));
   assert.ok(html.includes('Are these photos of KONIC?'));
   assert.ok(html.includes('photos on this site are illustrative and may not show the KONIC premises, staff or clients'));
   assert.ok(content.includes('photography is illustrative'));
-  assert.ok(readFileSync('README.md','utf8').includes('![Salon styling scene in the charcoal and gold theme](images/salon.webp)'));
+  assert.ok(readFileSync('README.md','utf8').includes('![Illustrative salon styling scene in the charcoal and gold theme; not KONIC premises, staff or clients](images/salon.webp)'));assert.ok(html.includes('property="og:image:alt" content="Illustrative salon styling scene; not KONIC premises, staff or clients"'));assert.ok(html.includes('name="twitter:image:alt" content="Illustrative salon styling scene; not KONIC premises, staff or clients"'));const changelog=readFileSync('CHANGELOG.md','utf8');assert.ok(changelog.includes('README and social-image alt text'));assert.ok(!changelog.includes('structured data; alt text'));const release=readFileSync('docs/RELEASE.md','utf8');for(const s of ['v1.4.12','6da0c19','CI | Run #285','Pages deployment #21','salon-owner approval','human screen-reader'])assert.ok(release.includes(s),s);assert.ok(js.includes("navigator.serviceWorker.register('service-worker.js')"));const sw=readFileSync('service-worker.js','utf8');for(const s of ['konic-static-v1.4.13','cache.addAll(STATIC_FILES)',"request.mode === 'navigate'",'caches.delete(key)'])assert.ok(sw.includes(s),s);const llms=readFileSync('llms.txt','utf8');for(const s of ['KONIC UNISEX SALOON','+91 90302 21444','not confirmed until the salon replies','photos are illustrative'])assert.ok(llms.includes(s),s);const humans=readFileSync('humans.txt','utf8');assert.ok(humans.includes('KONIC Unisex Saloon website contributors'));const security=readFileSync('.well-known/security.txt','utf8');for(const s of ['Contact: https://github.com/','Expires: 2027-06-20T00:00:00Z','Canonical: https://varunjakkampudi-tech.github.io/konic-salon-system/.well-known/security.txt'])assert.ok(security.includes(s),s);
   assert.ok(html.includes('Can I enquire about more than one service?'));
   const productionText=[html,content,readFileSync('README.md','utf8'),readFileSync('designs/README.md','utf8'),readFileSync('CHANGELOG.md','utf8')].join('\n').toLowerCase();
   for(const s of [['repre','sentative'],['gen','erated'],['de','mo imagery'],['a','i-','gen','erated']].map(parts=>parts.join('')))assert.ok(!productionText.includes(s),s);

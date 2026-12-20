@@ -131,3 +131,10 @@ if ('IntersectionObserver' in window && navLinks.length) {
 window.addEventListener('resize', () => {
   if (window.innerWidth > 1240 && mnav.classList.contains('open')) setMenu(false);
 });
+
+// Cache static files for repeat visits; registration failures never block the page.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  });
+}

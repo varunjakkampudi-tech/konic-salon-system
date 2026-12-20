@@ -1,0 +1,11 @@
+/* TEAM */
+Maintainers: KONIC Unisex Saloon website contributors
+Contact: https://github.com/varunjakkampudi-tech/konic-salon-system
+Location: Bhimavaram, Andhra Pradesh, India
+
+/* SITE */
+Last update: 2026-12-20
+Language: English
+Standards: HTML5, CSS, JavaScript
+Components: Static website, web app manifest, service worker
+Software: GitHub Pages
