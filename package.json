@@ -1,9 +1,9 @@
 {
   "name": "konic-salon-system",
-  "version": "1.4.10",
+  "version": "1.4.11",
   "private": true,
   "type": "module",
-  "description": "KONIC Unisex Saloon, Adarsh Nagar, Bhimavaram \u2014 premium salon website with WhatsApp appointment enquiries, call and directions.",
+  "description": "KONIC Unisex Saloon, Adarsh Nagar, Bhimavaram \u2014 salon website with WhatsApp appointment enquiries, call and directions.",
   "scripts": {
     "test": "node --test tests/site.test.mjs",
     "validate": "node scripts/validate.mjs",

@@ -40,7 +40,10 @@ export function validateBooking({ name, service, date, time }, now = new Date())
   const ist = istParts(now);
   if (!date) errors.date = 'Please choose a preferred date.';
   if (!time) errors.time = 'Please choose a preferred time.';
-  if (date && date < ist.date) errors.date = 'Please choose today or a future date.';
+  const parsedDate = date ? new Date(`${date}T00:00:00Z`) : null;
+  if (date && (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date)) {
+    errors.date = 'Please choose a valid preferred date.';
+  } else if (date && date < ist.date) errors.date = 'Please choose today or a future date.';
   if (time) {
     const mins = timeToMinutes(time);
     if (mins === null || mins < OPEN_MIN || mins > LAST_START_MIN) {

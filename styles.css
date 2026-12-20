@@ -1,4 +1,4 @@
-/* KONIC Unisex Saloon — Option 2: charcoal, gold, cream */
+/* KONIC Unisex Saloon — charcoal, gold, cream */
 :root{
   --ink:#141311; --ink2:#1d1a16; --cream:#faf5ea; --cream2:#f4ead6; --paper:#fffdf7;
   --gold-deep:#a87c2a; --gold:#7a5a28; --gold-bright:#c9a24b;
@@ -343,7 +343,7 @@ h1,h2,h3,p,li,address{overflow-wrap:break-word}
   body.menu-open .sticky-actions{display:none}
 }
 
-/* FAQ + enquiry steps (Option 2 density) */
+/* FAQ + enquiry steps */
 .faq-sec{background:var(--cream,#f7f1e3)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;list-style:none;padding:0;margin:0 0 1.2rem}
 .steps li{display:flex;gap:1rem;background:#fffdf7;border:1px solid var(--line,#e5d9bd);border-radius:18px;padding:1.2rem}

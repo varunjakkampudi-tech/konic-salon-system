@@ -48,7 +48,7 @@ function show(i) {
   current = (i + thumbs.length) % thumbs.length;
   const b = thumbs[current];
   boxImg.src = b.dataset.full;
-  boxImg.alt = b.dataset.caption || '';
+  boxImg.alt = b.querySelector('img')?.alt || b.dataset.caption || '';
   caption.textContent = `${b.dataset.caption || ''} (${current + 1} of ${thumbs.length})`;
 }
 thumbs.forEach((b, i) => b.addEventListener('click', () => {
@@ -72,6 +72,7 @@ function loadMap() {
   const frame = document.createElement('iframe');
   frame.title = 'KONIC Unisex Saloon map';
   frame.loading = 'lazy';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
   frame.src = 'https://www.google.com/maps?q=KONIC+UNISEX+SALOON+Adarsh+Nagar+Bhimavaram+534202&output=embed';
   let settled = false;
   const fail = () => { if (!settled) { settled = true; slot.innerHTML = ''; if (status) status.hidden = true; err.hidden = false; $('#retryMap').focus(); } };

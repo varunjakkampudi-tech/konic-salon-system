@@ -8,7 +8,7 @@ Manual run against the live site (or a local server) before each release:
 npm run serve   # terminal 1, local only
 npx --yes lighthouse https://varunjakkampudi-tech.github.io/konic-salon-system/ \
   --only-categories=performance,accessibility,best-practices,seo \
-  --output=html --output-path=docs/screenshots/lighthouse.html --quiet
+  --output=html --output-path=/tmp/konic-lighthouse.html --quiet
 npx --yes lighthouse http://localhost:4173/ --preset=desktop \
   --only-categories=performance,accessibility,best-practices,seo --quiet
 ```
@@ -24,4 +24,4 @@ publish a score that was not measured on the current build.
 | 2026-12-20 | CI #154 (run 50574498137), local build | 99 | 100 | 100 | 100 |
 | 2026-12-20 | CI #247 (v1.4.9), local build | 98 | 100 | 100 | 100 |
 
-Median of 3 Lighthouse CI runs in CI #154 on 2026-12-20; Performance ranged 98-99 across runs.
+Each row is the median of 3 Lighthouse CI runs. Performance ranged 98–99 in CI #154 and CI #247.

@@ -7,7 +7,7 @@
 
 [![CI](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-1.4.10-b08d3e)
+![Version](https://img.shields.io/badge/version-1.4.11-b08d3e)
 ![Unit tests](https://img.shields.io/badge/unit%20tests-34-success)
 ![Lighthouse budgets](https://img.shields.io/badge/Lighthouse-%E2%89%A595%20gated-success)
 ![HTML5](https://img.shields.io/badge/HTML5-semantic-e34f26?logo=html5&logoColor=white)
@@ -22,7 +22,7 @@
 [Google Maps](https://maps.app.goo.gl/LnNCzL6HJsqc2mqq9) ·
 Call / WhatsApp **+91 90302 21444** · Open daily **8 AM – 9 PM**
 
-![Representative salon imagery in the KONIC charcoal and gold theme](images/salon.webp)
+![KONIC salon styling in the charcoal and gold theme](images/salon.webp)
 
 | Desktop (1440px regression baseline) | Mobile (390px regression baseline) |
 | --- | --- |
@@ -31,7 +31,7 @@ Call / WhatsApp **+91 90302 21444** · Open daily **8 AM – 9 PM**
 > Screenshots above are the committed screenshot-regression baselines in
 > `tests/screenshots/baseline/` (320 / 390 / 768 / 1024 / 1440px, plus menu,
 > lightbox, form-error and services states). CI re-captures and pixel-diffs
-> them on every push. The selected **Option 2** design references (charcoal /
+> them on every push. The design screens (charcoal /
 > gold / cream) live in [`designs/`](designs/README.md).
 
 ## Verified facts
@@ -51,7 +51,7 @@ Site copy should not add business claims beyond these verified facts.
 | Accessibility / payments | Wheelchair-accessible entrance; cards and NFC mobile payments listed on Google |
 | Prices | **No prices are published** — none are listed officially, so the site invents none. Clients confirm details with the salon. |
 
-**Honest status:** client approval of the final wording, services list and
+**Approval status:** client approval of the final wording, services list and
 images is **pending**. The site is an appointment-*enquiry* site, not a
 booking system: it never confirms a slot, takes payment, or stores form
 details. A custom domain is a future step after client approval
@@ -91,8 +91,7 @@ Pure logic (opening hours, enquiry validation, WhatsApp message building) is iso
 tested directly; `app.js` only wires it to the DOM. If the salon later needs
 real bookings or payments, the logic can be reused in a framework app.
 
-**Design:** Option 2 — charcoal, gold and cream salon design, selected
-from generated theme options before implementation. Reference screens for
+**Design:** Charcoal, gold and cream salon design. Design screens for
 desktop, tablet and mobile are kept in [`designs/`](designs/README.md) and the
 screenshot regression checks the committed widths and interaction states listed above.
 
@@ -141,7 +140,7 @@ flowchart LR
   Browser --> Ready{Checks pass}
   Shots --> Ready
   LH --> Ready
-  Ready -->|Sync develop to main| Verify[Pages verify job<br/>unit/content + browser + screenshots]
+  Ready -->|Merge to main| Verify[Pages verify job<br/>unit/content + browser + screenshots]
   Verify -->|Pass| Deploy[GitHub Pages deploy]
   Deploy --> Live[Live site]
 ```
@@ -156,11 +155,11 @@ passes. Lighthouse runs in CI, not in the Pages `verify` job.
 | --- | --- |
 | `index.html` | The page — hero, services, about, gallery, reviews, enquiry form, location, FAQ, footer |
 | `404.html` | Custom not-found page (rooted paths for GitHub Pages) |
-| `styles.css` | Option 2 charcoal / gold / cream theme, responsive layout |
+| `styles.css` | Charcoal / gold / cream theme, responsive layout |
 | `app.js` | DOM enhancements: menu, lightbox, form wiring, open-now, map |
 | `logic.mjs` | Pure, unit-tested logic: IST hours, enquiry validation, WhatsApp URLs |
-| `images/` | Responsive WebP imagery (480 / 800 / full widths) |
-| `designs/` | Selected Option 2 design references — see [designs/README.md](designs/README.md) |
+| `images/` | Responsive WebP photos (480 / 800 / full widths) |
+| `designs/` | Design screens — see [designs/README.md](designs/README.md) |
 | `tests/` | Unit tests, browser tests, screenshot regression + baselines |
 | `scripts/validate.mjs` | Content validator: checks required facts and files, selected excluded terms, and published-price symbols |
 | `docs/` | Content sources, accessibility audit, SEO plan, Lighthouse QA, local test pack |
@@ -182,7 +181,7 @@ npm run serve     # python3 -m http.server 4173
 ## Tests and quality gates
 
 ```bash
-npm run check              # 34 unit tests + content validation (verified facts, no prices)
+npm run check              # 34 unit tests + content validation
 npm run test:browser       # headless-Chrome behaviour tests (needs Chrome, CHROME_PATH)
 npm run test:screenshots   # screenshot regression: 320/390/768/1024/1440 + menu/lightbox/form states
 npm run lighthouse         # Lighthouse CI budgets (lighthouserc.json)
@@ -190,7 +189,7 @@ npm run lighthouse         # Lighthouse CI budgets (lighthouserc.json)
 
 | Gate | What it proves | Where |
 | --- | --- | --- |
-| Unit tests (34) | IST open/closed boundaries, enquiry validation, WhatsApp message, verified facts, no invented prices, SEO/404/no-JS/accessibility hooks | `tests/site.test.mjs` |
+| Unit tests (34) | IST open/closed boundaries, enquiry validation, WhatsApp message, verified facts, price-symbol absence, SEO/404/no-JS/accessibility hooks | `tests/site.test.mjs` |
 | Content validator | Checks required facts and files, selected excluded terms, and published-price symbols | `scripts/validate.mjs` |
 | Browser tests | Real Chrome behaviour: menu, lightbox, form errors, map states, overflow checks | `tests/browser.mjs` |
 | Screenshot regression | Pixel-diff against committed baselines at five widths plus interaction states | `tests/screenshots.mjs` |
@@ -212,8 +211,8 @@ regression; Lighthouse is a CI gate, not a Pages `verify` step.
 
 ## Documentation
 
-- [Content sources and approval status](docs/CONTENT.md) — verified facts, rating maintenance, imagery honesty
-- [Design references](designs/README.md) — selected Option 2 screens, desktop / tablet / mobile
+- [Content sources and approval status](docs/CONTENT.md) — verified facts, rating maintenance and image standards
+- [Design screens](designs/README.md) — desktop, tablet and mobile layouts
 - [Local test pack](docs/LOCAL-TEST.md) — manual checks before a release
 - [Lighthouse QA](docs/LIGHTHOUSE.md) — budgets, how to run, where scores are recorded
 - [Search Console and custom-domain crawl plan](docs/SEO.md)
@@ -224,12 +223,12 @@ regression; Lighthouse is a CI gate, not a Pages `verify` step.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Two rules are non-negotiable: **never
 publish a price or a business claim that is not verified** in
-[docs/CONTENT.md](docs/CONTENT.md), and keep the UI faithful to the selected
-Option 2 design references.
+[docs/CONTENT.md](docs/CONTENT.md), and keep the UI faithful to the
+design screens in `designs/`.
 
 ## License
 
 [MIT](LICENSE) © KONIC Unisex Saloon website contributors. The MIT license
 covers this repository's code and documentation. It does **not** license the
-KONIC name, logo, business identity, Google reviews, or third-party imagery —
+KONIC name, logo, business identity, Google reviews, or third-party images —
 those remain the property of their respective owners.

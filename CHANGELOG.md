@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.4.11 — 2026-12-20
+- Production wording, service FAQ and image captions refined across the site and documentation.
+
 ## v1.4.10 — 2026-12-20
 - README content-validator descriptions corrected: it checks required facts and files, selected excluded terms, and published-price symbols.
 
@@ -17,4 +20,4 @@
 - Dark theme-synced service image variants (white-background fix).
 
 ## v1.4.3 — 2026-12-20
-- Ear-piercing imagery matched to card, gallery and alt text.
+- Ear-piercing photo matched to card, gallery and alt text.
