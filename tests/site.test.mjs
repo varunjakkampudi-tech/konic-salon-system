@@ -7,7 +7,7 @@ test('service imagery distinct from gallery',()=>{for(const f of ['service-hairc
 test('fallback/header/rating note',()=>{assert.ok(html.includes('checked 19 Dec 2026'));assert.ok(html.includes('setTimeout(function()'));assert.ok(css.includes('header{position:sticky;top:0;z-index:50;background:var(--ink)'))});
 test('actions',()=>{assert.ok(html.includes('tel:+919030221444'));assert.ok(html.includes('wa.me/919030221444'));assert.ok(html.includes('sticky-actions'))});
 test('no invented prices',()=>assert.ok(!html.includes('₹')));
-test('SEO absolute',()=>{for(const s of ['og:url','twitter:card','theme-color','https://varunjakkampudi-tech.github.io/konic-salon-system/images/og-cover.jpg?v=1.4.5'])assert.ok(html.includes(s),s)});
+test('SEO absolute',()=>{for(const s of ['og:url','twitter:card','theme-color','https://varunjakkampudi-tech.github.io/konic-salon-system/images/og-cover.jpg?v=1.4.6'])assert.ok(html.includes(s),s)});
 test('404 rooted',()=>{assert.ok(nf.includes('/konic-salon-system/styles.css'));assert.ok(nf.includes('href="/konic-salon-system/"'))});
 test('no-JS visible + bounded loader',()=>{assert.ok(html.includes('<noscript>'));assert.ok(css.includes('html.js .reveal'));assert.ok(css.includes('loaderHide'))});
 test('AA colours',()=>{assert.ok(css.includes('--gold:#7a5a28'));assert.ok(css.includes('--wa:#0f6b34'))});
@@ -49,7 +49,7 @@ test('privacy notice beside form',()=>{
   for(const s of ['does not store your form details','shared with the salon through WhatsApp','Meta privacy terms'])assert.ok(html.includes(s),s);
   assert.ok(html.indexOf('class="privacy"')<html.indexOf('id="bookForm"'));});
 test('version + repo description + imagery honesty docs',()=>{
-  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.5');
+  const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.6');
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
   assert.ok(content.includes('representative salon imagery'));
   assert.ok(content.includes('Owner approval of all imagery is pending'));
