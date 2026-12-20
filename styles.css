@@ -355,3 +355,8 @@ h1,h2,h3,p,li,address{overflow-wrap:break-word}
 .faq-grid summary:focus-visible{outline:3px solid var(--gold,#c9a24b);outline-offset:3px}
 .faq-grid p{margin:.4rem 0 0}
 @media(max-width:900px){.steps,.faq-grid{grid-template-columns:1fr}}
+
+/* Footer: two columns on tablet widths */
+@media(min-width:641px) and (max-width:1024px){.footer-in{grid-template-columns:1fr 1fr}}
+
+
