@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.4.10 — 2026-12-20
+- README content-validator descriptions corrected: it checks required facts and files, selected excluded terms, and published-price symbols.
+
 ## v1.4.9 — 2026-12-20
 - Documentation wording fixes: README framework-reuse claim, removed links to
   non-existent architecture/deployment docs, corrected Lighthouse budget wording.
