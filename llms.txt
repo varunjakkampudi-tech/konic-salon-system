@@ -1,0 +1,20 @@
+# KONIC Unisex Saloon
+
+> Static website for KONIC UNISEX SALOON in Adarsh Nagar, Bhimavaram, Andhra Pradesh 534202. It provides verified salon details, service enquiry options, call and WhatsApp links, and directions. Appointment enquiries are not confirmed until the salon replies.
+
+## Verified details
+
+- Address: Near Vamsi Krishna Nagar, Adarsh Nagar, Bhimavaram, Andhra Pradesh 534202
+- Phone and WhatsApp: +91 90302 21444
+- Hours: Open daily, 8 AM-9 PM
+- Google rating shown on the site: 4.9 from 229 reviews, checked 19 Dec 2026
+- Service enquiry categories: haircut and styling, beard trim and shaping, facial and skin care, ear and nose piercing, styling and finish
+- Prices: No service prices are published on the website; ask the salon to confirm the price and availability.
+- Photography: Site photos are illustrative and may not show KONIC premises, staff or clients.
+
+## Links
+
+- [Website](https://varunjakkampudi-tech.github.io/konic-salon-system/)
+- [Google Maps listing](https://maps.app.goo.gl/LnNCzL6HJsqc2mqq9)
+- [Sitemap](https://varunjakkampudi-tech.github.io/konic-salon-system/sitemap.xml)
+- [Source repository](https://github.com/varunjakkampudi-tech/konic-salon-system)

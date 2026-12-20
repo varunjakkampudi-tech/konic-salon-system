@@ -22,7 +22,7 @@
 [Google Maps](https://maps.app.goo.gl/LnNCzL6HJsqc2mqq9) ·
 Call / WhatsApp **+91 90302 21444** · Open daily **8 AM – 9 PM**
 
-![Salon styling scene in the charcoal and gold theme](images/salon.webp)
+![Illustrative salon styling scene in the charcoal and gold theme; not KONIC premises, staff or clients](images/salon.webp)
 
 | Desktop (1440px regression baseline) | Mobile (390px regression baseline) |
 | --- | --- |
@@ -76,7 +76,7 @@ details. A custom domain is a future step after client approval
 - **Works without JavaScript** — content, call, WhatsApp and directions links
   are static HTML; JS only enhances (menu, lightbox, form, open-now status).
 - **Performance and PWA metadata** — hero preload, lazy below-fold images, responsive
-  `srcset` WebP (480 / 800 / full), web app manifest, custom 404, sitemap,
+  `srcset` WebP (480 / 800 / full), web app manifest, service worker for static-file caching, custom 404, sitemap,
   Open Graph / Twitter cards and `HairSalon` JSON-LD.
 - **Accessibility checks** — 44px touch targets, AA colour tokens,
   reduced-motion support, and Lighthouse accessibility budget ≥ 95 in CI.
@@ -214,6 +214,7 @@ regression; Lighthouse is a CI gate, not a Pages `verify` step.
 - [Content sources and approval status](docs/CONTENT.md) — verified facts, rating maintenance and image standards
 - [Design screens](designs/README.md) — desktop, tablet and mobile layouts
 - [Local test pack](docs/LOCAL-TEST.md) — manual checks before a release
+- [Release evidence](docs/RELEASE.md) — version, commit, CI, Pages and external gates
 - [Lighthouse QA](docs/LIGHTHOUSE.md) — budgets, how to run, where scores are recorded
 - [Search Console and custom-domain crawl plan](docs/SEO.md)
 - [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) ·

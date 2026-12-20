@@ -1,7 +1,7 @@
 # Changelog
 
 ## v1.4.12 — 2026-12-20
-- Illustrative-photography disclosure in FAQ and structured data; alt text, docs and guards updated.
+- Illustrative-photography disclosure added to the FAQ; README and social-image alt text, content documentation, validator and tests updated to state that the images may not show KONIC premises, staff or clients.
 
 ## v1.4.11 — 2026-12-20
 - Production wording, service FAQ and image captions refined across the site and documentation.
