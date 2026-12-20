@@ -53,6 +53,10 @@ test('version + repo description + production wording docs',()=>{
   const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.version,'1.4.11');
   assert.ok(pkg.description.includes('WhatsApp appointment enquiries'));
   assert.ok(content.includes('## Salon photography'));
+  assert.ok(html.includes('Are these photos of KONIC?'));
+  assert.ok(html.includes('photos on this site are illustrative and may not show the KONIC premises, staff or clients'));
+  assert.ok(content.includes('photography is illustrative'));
+  assert.ok(readFileSync('README.md','utf8').includes('![Salon styling scene in the charcoal and gold theme](images/salon.webp)'));
   assert.ok(html.includes('Can I enquire about more than one service?'));
   const productionText=[html,content,readFileSync('README.md','utf8'),readFileSync('designs/README.md','utf8'),readFileSync('CHANGELOG.md','utf8')].join('\n').toLowerCase();
   for(const s of [['repre','sentative'],['gen','erated'],['de','mo imagery'],['a','i-','gen','erated']].map(parts=>parts.join('')))assert.ok(!productionText.includes(s),s);
