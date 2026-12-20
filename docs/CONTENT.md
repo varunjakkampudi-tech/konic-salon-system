@@ -24,8 +24,8 @@ whenever the salon reports a change. When the rating or review count
 changes, update every occurrence together so the site never disagrees
 with itself:
 
-- `index.html` — hero rating line, highlights strip and reviews section,
-  including the "checked <date>" note in all three places. The meta
+- `index.html` — hero rating line, highlights strip, about badge and reviews section,
+  including the "checked <date>" note in all four places. The meta
   description carries no rating figures, so it never goes stale.
 - `index.html` JSON-LD `dateModified` and `sitemap.xml` `<lastmod>` —
   set both to the re-check date.

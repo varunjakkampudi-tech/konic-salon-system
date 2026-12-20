@@ -30,7 +30,7 @@ Canonical, Open Graph, `robots.txt` and `sitemap.xml` all point there.
 3. Repo Settings → Pages: set custom domain, wait for the TLS
    certificate, then enable "Enforce HTTPS".
 4. Update every absolute URL in one commit: canonical, `og:url`,
-   `og:image`, `twitter:image`, JSON-LD, `robots.txt` sitemap line,
+   `og:image`, `twitter:image`, `robots.txt` sitemap line,
    `sitemap.xml` `<loc>` + `<lastmod>`, README live link, and the rooted
    paths in `404.html` (drop the `/konic-salon-system/` prefix).
 5. Search Console: add the domain property, verify by DNS TXT, submit
