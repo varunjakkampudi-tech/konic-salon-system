@@ -43,8 +43,12 @@ in the full postal address, not a second locality.
 
 ## Salon photography
 
-Hero, service, about and gallery photography follows the charcoal, gold
-and cream salon theme. Gallery thumbnails and responsive variants use
-the same image shown in the lightbox, and each caption and alt text
-describes that scene. Keep image files, captions and alt text aligned
-whenever photography changes.
+Hero, service, about and gallery photography is illustrative: it may
+not show the KONIC premises, staff or clients, and must never be
+captioned as KONIC's own work. It follows the charcoal, gold and cream
+salon theme. Gallery thumbnails and responsive variants use the same
+image shown in the lightbox, and each caption and alt text describes
+that scene in neutral terms. Keep image files, captions and alt text
+aligned whenever photography changes, and keep the illustrative status
+disclosed in the site FAQ until the owner supplies and approves
+photography of the actual salon.
