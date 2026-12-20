@@ -7,8 +7,8 @@
 
 [![CI](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml/badge.svg)](https://github.com/varunjakkampudi-tech/konic-salon-system/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-1.4.5-b08d3e)
-![Unit tests](https://img.shields.io/badge/unit%20tests-30-success)
+![Version](https://img.shields.io/badge/version-1.4.6-b08d3e)
+![Unit tests](https://img.shields.io/badge/unit%20tests-34-success)
 ![Lighthouse budgets](https://img.shields.io/badge/Lighthouse-%E2%89%A595%20gated-success)
 ![HTML5](https://img.shields.io/badge/HTML5-semantic-e34f26?logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-responsive-1572b6?logo=css3&logoColor=white)
