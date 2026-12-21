@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KONIC Rewards — Stamp Card & Reminders</title><meta name="description" content="Join KONIC Rewards for visit stamps, haircut reminders, birthday offers and referrals. Salon confirms rewards.">
+<link rel="canonical" href="https://varunjakkampudi-tech.github.io/konic-salon-system/loyalty.html">
+<style>body{margin:0;font-family:system-ui;background:#141311;color:#f4ead6}main{max-width:760px;margin:auto;padding:32px 20px}.card{background:#1e1b16;border:1px solid #8a7a5c;border-radius:24px;padding:28px}h1{font-family:Georgia,serif}.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}.s{aspect-ratio:1;border:1px dashed #c1933a;border-radius:50%;display:grid;place-items:center;font-weight:700}.s.on{background:#c1933a;color:#141311}a.btn{display:inline-block;background:#c1933a;color:#141311;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:700;margin:6px 6px 0 0}a.wa{background:#128c4a;color:#fff}small{color:#cbbfa5}</style></head>
+<body><main><div class="card"><p>KONIC UNISEX SALOON · BHIMAVARAM</p><h1>Rewards &amp; Reminders</h1>
+<p>Collect a stamp on every visit. Get a haircut reminder in about 3 weeks, birthday wishes, referral benefits and review prompts — only if you opt in. The salon confirms the reward and terms at the counter.</p>
+<div class="stamps" id="stamps"></div><p id="msg"></p>
+<a class="btn wa" href="https://wa.me/919030221444?text=Hello%20KONIC%2C%20I%20want%20to%20join%20Rewards%20and%20reminders.">Join on WhatsApp</a>
+<a class="btn" href="https://wa.me/919030221444?text=Hello%20KONIC%2C%20I%20want%20to%20refer%20a%20friend.">Refer a Friend</a>
+<a class="btn" href="https://maps.app.goo.gl/LnNCzL6HJsqc2mqq9">Review / Directions</a>
+<p><small>No app needed. Stamps shown here are saved on this phone; salon record is final. Stop reminders anytime on WhatsApp.</small></p>
+<p><a href="./" style="color:#dcb45e">← Back to KONIC</a></p></div></main>
+<script>let n=Math.min(10,+localStorage.getItem('konic-stamps')||0);const box=document.getElementById('stamps');for(let i=1;i<=10;i++){let d=document.createElement('div');d.className='s'+(i<=n?' on':'');d.textContent=i<=n?'✓':i;box.appendChild(d)}document.getElementById('msg').textContent=n?`You have ${n} stamp${n>1?'s':''} on this phone.`:'Show this page at the counter after your visit to start collecting stamps.';</script>
+</body></html>
