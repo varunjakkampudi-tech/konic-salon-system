@@ -25,6 +25,7 @@ img{max-width:100%;display:block}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.72rem 1.35rem;border-radius:999px;border:1px solid transparent;font-family:var(--sans);font-weight:700;font-size:.92rem;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .btn.gold{background:linear-gradient(180deg,#dcb45e,#c1933a);color:#1c1608;border-color:#c1933a}
+.btn.gold .ic,.visit .btn.gold .ic{color:#1c1608}
 .btn.gold:hover{background:linear-gradient(180deg,#e8c26e,#cfa243)}
 .btn.ghost{border-color:#8a7a5c;color:#f4ead6;background:transparent}
 .btn.ghost:hover{border-color:var(--gold-bright);color:#fff}
